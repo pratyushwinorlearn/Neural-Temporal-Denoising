@@ -1,0 +1,20 @@
+{
+  "seed": 24017,
+  "updates": 5000,
+  "crop": 128,
+  "batch": 2,
+  "window": 3,
+  "widths": [24, 48, 96, 160, 224],
+  "hidden_channels": 8,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "temporal_weight": 0.20,
+  "validate_every": 1000,
+  "checkpoint_every": 250,
+  "max_seconds_per_arm": 5400,
+  "checkpoint_temporal_penalty_db": 40,
+  "selection_psnr_margin_db": 0.25,
+  "selection_ssim_margin": 0.005,
+  "blend_weights": [0.35, 0.65, 0.85],
+  "arms": ["spatial", "recurrent", "gated", "gated_no_temporal"]
+}

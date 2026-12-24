@@ -1,0 +1,8 @@
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.10.3
+pyparsing==3.3.4
+python-dateutil==2.9.0.post0
+tzdata==2026.6

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Frame-synchronized comparisons from the Neural Temporal Denoising held-out benchmark.">
+  <title>Neural Temporal Denoising</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <div>
+        <h1>Neural Temporal Denoising</h1>
+        <p>Low-sample Cycles animation, reconstructed frame by frame.</p>
+      </div>
+      <span class="dataset-label" id="dataset-label">Held-out benchmark</span>
+    </header>
+
+    <div class="workspace">
+      <section class="viewer" aria-label="Synchronized frame comparison">
+        <div class="stage" id="stage" aria-describedby="status">
+          <canvas id="frame" width="640" height="640" aria-label="Current comparison frame"></canvas>
+          <div id="preview-labels" class="preview-labels" hidden>
+            <span id="label-a"></span><span id="label-b"></span>
+          </div>
+          <div id="divider" class="divider" hidden aria-hidden="true"><span>↔</span></div>
+          <p id="status" class="status" role="status">Loading measured benchmark assets…</p>
+        </div>
+        <div class="transport">
+          <button id="play" class="play" type="button" aria-keyshortcuts="Space">Play</button>
+          <button id="previous" type="button" aria-label="Previous frame">‹</button>
+          <button id="next" type="button" aria-label="Next frame">›</button>
+          <input id="timeline" type="range" min="1" max="24" value="1" aria-label="Frame">
+          <output id="timecode" for="timeline">01 / 24</output>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="Viewer settings">
+        <label class="field">Test clip
+          <select id="sequence"><option>Loading…</option></select>
+        </label>
+        <fieldset>
+          <legend>Samples per pixel</legend>
+          <div id="budgets" class="segmented">
+            <button type="button" data-spp="1" aria-pressed="false">1</button>
+            <button type="button" data-spp="2" aria-pressed="true">2</button>
+            <button type="button" data-spp="4" aria-pressed="false">4</button>
+          </div>
+        </fieldset>
+        <label class="field">View
+          <select id="mode">
+            <option value="reconstruction">Reconstruction</option>
+            <option value="error">Absolute error</option>
+            <option value="gate">Effective history gate</option>
+            <option value="disocclusion">Disocclusion</option>
+          </select>
+        </label>
+        <p class="hint" id="legend" aria-live="polite">Drag the divider across the image to compare the same frame.</p>
+        <div class="method-pair" id="method-pair">
+          <label class="field">Left<select id="method-a"></select></label>
+          <label class="field">Right<select id="method-b"></select></label>
+        </div>
+        <label class="field range-field" id="split-field">Split <output id="split-value" for="split">50%</output>
+          <input id="split" type="range" min="0" max="100" value="50">
+        </label>
+        <label class="field range-field">Zoom <output id="zoom-value" for="zoom">1×</output>
+          <input id="zoom" type="range" min="1" max="4" value="1" step=".25">
+        </label>
+      </aside>
+    </div>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h2 id="results-title">Held-out results</h2>
+        <span id="current-budget"></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption id="caption">Mean across full-resolution test frames.</caption>
+          <thead><tr>
+            <th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th>
+            <th scope="col">Warped temporal MAE ↓</th><th scope="col">Reconstruction ↓</th><th scope="col">Render + reconstruction ↓</th>
+          </tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+      </div>
+      <p class="hint">Quality uses the same fixed display transform for every method. Times are measured per frame.</p>
+    </section>
+  </main>
+</body>
+</html>

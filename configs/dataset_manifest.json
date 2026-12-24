@@ -1,0 +1,21 @@
+{
+  "dataset": "flat-ntd-v2",
+  "resolution": [256, 256],
+  "fps": 24,
+  "frames_per_sequence": 24,
+  "noisy_spp": [1, 2, 4],
+  "reference_spp": 256,
+  "families": [
+    {"id": "studio", "split": "train", "seed": 7101, "sequences": ["studio_01", "studio_02", "studio_03", "studio_04", "studio_05"]},
+    {"id": "mechanism", "split": "train", "seed": 7102, "sequences": ["mechanism_01", "mechanism_02", "mechanism_03", "mechanism_04", "mechanism_05"]},
+    {"id": "greenhouse", "split": "train", "seed": 7103, "sequences": ["greenhouse_01", "greenhouse_02", "greenhouse_03", "greenhouse_04", "greenhouse_05"]},
+    {"id": "industrial_aisle", "split": "train", "seed": 7104, "sequences": ["industrial_aisle_01", "industrial_aisle_02", "industrial_aisle_03", "industrial_aisle_04", "industrial_aisle_05"]},
+    {"id": "kinetic_mobiles", "split": "train", "seed": 7105, "sequences": ["kinetic_mobiles_01", "kinetic_mobiles_02", "kinetic_mobiles_03", "kinetic_mobiles_04", "kinetic_mobiles_05"]},
+    {"id": "interior", "split": "validation", "seed": 7106, "sequences": ["interior_01", "interior_02", "interior_03", "interior_04", "interior_05"]},
+    {"id": "outdoor_arcade", "split": "test", "seed": 7107, "sequences": ["outdoor_arcade_01", "outdoor_arcade_02", "outdoor_arcade_03", "outdoor_arcade_04", "outdoor_arcade_05"]},
+    {"id": "night_courtyard", "split": "test", "seed": 7108, "sequences": ["night_courtyard_01", "night_courtyard_02", "night_courtyard_03", "night_courtyard_04", "night_courtyard_05"]}
+  ],
+  "pilot_sources": ["studio_01", "mechanism_01", "interior_01"],
+  "convergence": {"studio_01": [8], "mechanism_01": [12], "interior_01": [12], "greenhouse_05": [16], "industrial_aisle_02": [12], "kinetic_mobiles_03": [16], "outdoor_arcade_02": [12], "outdoor_arcade_05": [16], "night_courtyard_02": [12], "night_courtyard_05": [16]},
+  "showcase": ["outdoor_arcade_02", "outdoor_arcade_05", "night_courtyard_02", "night_courtyard_05"]
+}
