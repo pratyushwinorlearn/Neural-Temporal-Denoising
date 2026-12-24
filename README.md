@@ -1,38 +1,42 @@
 # Neural Temporal Denoising
 
-Can a lightweight motion-aware neural denoiser learn when to reuse previously reconstructed frames without sacrificing spatial quality? Phase 1 establishes the data and measurement pipeline for this question. It contains three 24-frame Cycles sequences at 256 × 256, an analytical motion fixture, and raw and spatial OIDN baselines.
+Can a motion-aware neural denoiser stabilize low-sample path-traced animation? This project renders a 960-frame, family-disjoint Cycles dataset and benchmarks 2.50M-parameter framewise, recurrent, and gated U-Nets against raw RGB, OIDN, and fixed temporal blending.
 
-![Raw, Blender-bundled OIDN and 128 spp Cycles reference crops](results/comparison_crops.png)
+![Held-out animation crops from the measured benchmark](docs/figures/heldout_crops.png)
 
-## Run on Windows
+[Final report](FINAL_REPORT.md) · [Held-out metrics](benchmarks/test_summary.json) · [Dataset manifest](configs/dataset_manifest.json) · [Checkpoint and demo archives](benchmarks/release_assets.json)
 
-The pilot uses Blender 5.1.1 with an RTX 4060 CUDA device, 64-bit CPython 3.13, and FFmpeg/FFprobe on PATH. Blender must have its bundled Open Image Denoise DLL and CPU device library. The default executable path matches the local Blender install. Supply `--blender 'D:\path\to\blender.exe'` for another install.
+## Open the local demo
 
-Run these commands in PowerShell from the repository root.
+Double-click [Launch Demo.cmd](<Launch Demo.cmd>). It opens the loopback-only viewer with frame-locked comparison, stepping, zoom, reference error, learned gate, and disocclusion. In a fresh checkout, unpack `ntd-demo-assets.zip` into the repository root or regenerate the assets below. The [12-second silent showcase](docs/media/ntd_showcase.mp4) uses actual held-out predictions.
+
+## Reproduce on Windows
+
+Use Blender 5.1.1, CPython 3.13, an RTX 4060 CUDA device, and FFmpeg/FFprobe on PATH. The Blender install must include its bundled OIDN DLL. Run from the repository root in PowerShell.
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-# Install the pinned CUDA PyTorch wheel for the optional tensor/device check.
-.\.venv\Scripts\python.exe -m pip install -r requirements-cuda.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-cuda.txt -r configs/requirements-plots.txt
 
-.\.venv\Scripts\python.exe phase1.py calibrate
-.\.venv\Scripts\python.exe phase1.py profile
-.\.venv\Scripts\python.exe phase1.py pilot
-.\.venv\Scripts\python.exe phase1.py pilot
-.\.venv\Scripts\python.exe phase1.py frame --output pilot/repeat --sequence studio_01 --frame 8
-.\.venv\Scripts\python.exe phase1.py evaluate
-.\.venv\Scripts\python.exe phase1.py verify
+.\scripts\Render-Dataset.ps1
+.\.venv\Scripts\python.exe -m ntd.packing
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+.\.venv\Scripts\python.exe -m ntd.train --smoke --steps 30 --out artifacts/smoke
+.\.venv\Scripts\python.exe -m ntd.train
+
+$run = 'artifacts/reproduction'
+.\.venv\Scripts\python.exe -m ntd.benchmark validation --out $run
+.\scripts\Train-Replication.ps1 -Benchmarks $run
+.\.venv\Scripts\python.exe -m ntd.benchmark test --out $run
+.\.venv\Scripts\python.exe -m ntd.replication test --benchmarks $run
+.\.venv\Scripts\python.exe -m ntd.replay --benchmarks $run
+.\.venv\Scripts\python.exe -m ntd.analyze --benchmarks $run --figures artifacts/reproduction/figures
+.\.venv\Scripts\python.exe -m ntd.showcase --benchmarks $run
+& '.\Launch Demo.cmd'
 ```
 
-The profile renders ten frames and writes its budget before the full pilot. The first `pilot` run completes the remaining frames. The second run records all 72 checkpoint skips for the verifier. Interrupting a render leaves completed frame pairs available for the next invocation. A sidecar SHA-256, frame ID, frozen manifest, and render-code fingerprint determine whether a frame can be reused. Blender logs remain in the selected output directory. The optional PyTorch CUDA wheel is several gigabytes and is independent of rendering and evaluation.
+Supply `-Blender 'D:\path\blender.exe'` to use an installation outside the default location. Rendering and training resume from verified artifacts. Validation freezes selection before the test command. For replay against the committed benchmark, run `python -m ntd.replay` in the original workspace with its verified corpus and saved checkpoints.
 
-The pilot bundle pairs live under `pilot/frames/`, with verification hashes in [verification.json](results/verification.json). Local numerical render data and logs are Git-ignored. Source, frozen manifests, metrics, figures, and silent MP4s are tracked. Read the [dataset specification](DATASET.md), [research plan](RESEARCH_PLAN.md), and [measured report](Phase1_REPORT.md) for the pipeline contract and results.
+Generated numeric data, optimizer state, web atlases, and release ZIPs are Git-ignored. The local release folder contains checksummed showcase, inference-checkpoint, and demo-asset ZIPs. The [dataset audit](benchmarks/dataset_audit.json) lists every frame archive hash. Independent renders on another driver or machine may differ at floating-point precision.
 
-## Clips
-
-| Sequence | Split | Preview |
-| --- | --- | --- |
-| Ceramic studio | Train | [studio_01.mp4](results/studio_01.mp4) |
-| Terracotta interior | Validation | [interior_01.mp4](results/interior_01.mp4) |
-| Kinetic mechanism | Test | [mechanism_01.mp4](results/mechanism_01.mp4) |
+The [final report](FINAL_REPORT.md) includes research references, dataset provenance, methods, measured outcomes, and limitations.

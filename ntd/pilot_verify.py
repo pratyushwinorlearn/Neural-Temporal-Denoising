@@ -7,7 +7,7 @@ import subprocess
 
 import numpy as np
 
-from data import FEATURES, MANIFEST, MANIFEST_PATH, ROOT, SPP, PilotDataset, atomic_json, digest, read_frame, seed
+from ntd.pilot_data import FEATURES, MANIFEST, MANIFEST_PATH, ROOT, SPP, PilotDataset, atomic_json, digest, read_frame, seed
 
 
 def check(condition, reason):
@@ -20,7 +20,7 @@ def verify(output, repeat, results):
     width, height = MANIFEST['resolution']
     hw = (height, width)
     start, end = MANIFEST['frames']
-    scale = json.loads((ROOT / 'scale_manifest.json').read_text(encoding='utf-8'))
+    scale = json.loads((ROOT / 'configs/pilot_scale_manifest.json').read_text(encoding='utf-8'))
     allocation = {}
     for family in scale['families']:
         for item in family['sequences']:
@@ -147,7 +147,7 @@ def verify(output, repeat, results):
     expected = {(item['sequence'], f"{item['frame']:04d}") for item in inventory}
     check(skipped == expected and 'COMMITTED ' not in resume, 'Rerun pilot after rendering to verify all 72 skips')
     atomic_json(results / 'verification.json', {
-        'manifest_sha256': digest(MANIFEST_PATH), 'scale_manifest_sha256': digest(ROOT / 'scale_manifest.json'),
+        'manifest_sha256': digest(MANIFEST_PATH), 'scale_manifest_sha256': digest(ROOT / 'configs/pilot_scale_manifest.json'),
         'pilot_bundles': inventory, 'unique_seeds': len(seeds), 'verified_resume_skips': len(skipped),
         'spatial_alignment_min_stable_object_agreement': min_agreement,
         'spatial_alignment_max_stable_depth_p95_scene_units': max_p95,

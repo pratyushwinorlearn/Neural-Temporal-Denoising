@@ -1,0 +1,396 @@
+{
+  "cuda_smoke_models": {
+    "gated": {
+      "training": {
+        "identity": {
+          "manifest_sha256": "91cba12b492354252dc9e400ec9ee85779d7ccaba97824ce6178ddf7a5866989",
+          "experiment": {
+            "seed": 24017,
+            "updates": 5000,
+            "crop": 128,
+            "batch": 2,
+            "window": 3,
+            "widths": [
+              24,
+              48,
+              96,
+              160,
+              224
+            ],
+            "hidden_channels": 8,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.0001,
+            "temporal_weight": 0.2,
+            "validate_every": 1000,
+            "checkpoint_every": 250,
+            "max_seconds_per_arm": 5400,
+            "checkpoint_temporal_penalty_db": 40,
+            "selection_psnr_margin_db": 0.25,
+            "selection_ssim_margin": 0.005,
+            "blend_weights": [
+              0.35,
+              0.65,
+              0.85
+            ],
+            "arms": [
+              "spatial",
+              "recurrent",
+              "gated",
+              "gated_no_temporal"
+            ]
+          },
+          "arm": "gated",
+          "split": "smoke",
+          "updates_requested": 30
+        },
+        "updates": 30,
+        "checkpoint": null,
+        "parameters": 2501900,
+        "wall_seconds": 1.4011374999972759,
+        "gpu_hour_upper_bound": 0.0003892048611103544,
+        "peak_allocated_mib": 206.6875,
+        "peak_reserved_mib": 242.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "torch": "2.8.0+cu128",
+        "amp": "bfloat16",
+        "budget_stopped": false
+      },
+      "curve": [
+        {
+          "step": 10,
+          "loss": 0.340996652841568,
+          "recon": 0.33962273597717285,
+          "temporal": 0.0068695032969117165,
+          "lr": 0.00024207669262783443,
+          "seconds": 0.4468113999973866,
+          "updates_per_second": 22.380807651860472,
+          "allocated_mib": 206.5,
+          "reserved_mib": 242.0,
+          "validation": null
+        },
+        {
+          "step": 20,
+          "loss": 0.2927452325820923,
+          "recon": 0.2911357879638672,
+          "temporal": 0.008047346957027912,
+          "lr": 0.00010617008582762769,
+          "seconds": 0.8596733999984281,
+          "updates_per_second": 24.221168332214578,
+          "allocated_mib": 206.6875,
+          "reserved_mib": 242.0,
+          "validation": null
+        },
+        {
+          "step": 30,
+          "loss": 0.14896956086158752,
+          "recon": 0.14674459397792816,
+          "temporal": 0.011124865151941776,
+          "lr": 3.5999999999999994e-05,
+          "seconds": 1.3515881999992416,
+          "updates_per_second": 20.328723591937997,
+          "allocated_mib": 206.6875,
+          "reserved_mib": 242.0,
+          "validation": null
+        }
+      ]
+    },
+    "gated_no_temporal": {
+      "training": {
+        "identity": {
+          "manifest_sha256": "91cba12b492354252dc9e400ec9ee85779d7ccaba97824ce6178ddf7a5866989",
+          "experiment": {
+            "seed": 24017,
+            "updates": 5000,
+            "crop": 128,
+            "batch": 2,
+            "window": 3,
+            "widths": [
+              24,
+              48,
+              96,
+              160,
+              224
+            ],
+            "hidden_channels": 8,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.0001,
+            "temporal_weight": 0.2,
+            "validate_every": 1000,
+            "checkpoint_every": 250,
+            "max_seconds_per_arm": 5400,
+            "checkpoint_temporal_penalty_db": 40,
+            "selection_psnr_margin_db": 0.25,
+            "selection_ssim_margin": 0.005,
+            "blend_weights": [
+              0.35,
+              0.65,
+              0.85
+            ],
+            "arms": [
+              "spatial",
+              "recurrent",
+              "gated",
+              "gated_no_temporal"
+            ]
+          },
+          "arm": "gated_no_temporal",
+          "split": "smoke",
+          "updates_requested": 30
+        },
+        "updates": 30,
+        "checkpoint": null,
+        "parameters": 2501900,
+        "wall_seconds": 1.3772168999967107,
+        "gpu_hour_upper_bound": 0.0003825602499990863,
+        "peak_allocated_mib": 175.1298828125,
+        "peak_reserved_mib": 208.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "torch": "2.8.0+cu128",
+        "amp": "bfloat16",
+        "budget_stopped": false
+      },
+      "curve": [
+        {
+          "step": 10,
+          "loss": 0.33962282538414,
+          "recon": 0.33962282538414,
+          "temporal": 0.0,
+          "lr": 0.00024207669262783443,
+          "seconds": 0.4754652999981772,
+          "updates_per_second": 21.032029046154022,
+          "allocated_mib": 175.1298828125,
+          "reserved_mib": 208.0,
+          "validation": null
+        },
+        {
+          "step": 20,
+          "loss": 0.29114729166030884,
+          "recon": 0.29114729166030884,
+          "temporal": 0.0,
+          "lr": 0.00010617008582762769,
+          "seconds": 0.9032686999998987,
+          "updates_per_second": 23.375223291726435,
+          "allocated_mib": 175.1298828125,
+          "reserved_mib": 208.0,
+          "validation": null
+        },
+        {
+          "step": 30,
+          "loss": 0.14672192931175232,
+          "recon": 0.14672192931175232,
+          "temporal": 0.0,
+          "lr": 3.5999999999999994e-05,
+          "seconds": 1.3358256999999867,
+          "updates_per_second": 23.118340473042778,
+          "allocated_mib": 175.1298828125,
+          "reserved_mib": 208.0,
+          "validation": null
+        }
+      ]
+    },
+    "recurrent": {
+      "training": {
+        "identity": {
+          "manifest_sha256": "91cba12b492354252dc9e400ec9ee85779d7ccaba97824ce6178ddf7a5866989",
+          "experiment": {
+            "seed": 24017,
+            "updates": 5000,
+            "crop": 128,
+            "batch": 2,
+            "window": 3,
+            "widths": [
+              24,
+              48,
+              96,
+              160,
+              224
+            ],
+            "hidden_channels": 8,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.0001,
+            "temporal_weight": 0.2,
+            "validate_every": 1000,
+            "checkpoint_every": 250,
+            "max_seconds_per_arm": 5400,
+            "checkpoint_temporal_penalty_db": 40,
+            "selection_psnr_margin_db": 0.25,
+            "selection_ssim_margin": 0.005,
+            "blend_weights": [
+              0.35,
+              0.65,
+              0.85
+            ],
+            "arms": [
+              "spatial",
+              "recurrent",
+              "gated",
+              "gated_no_temporal"
+            ]
+          },
+          "arm": "recurrent",
+          "split": "smoke",
+          "updates_requested": 30
+        },
+        "updates": 30,
+        "checkpoint": null,
+        "parameters": 2501900,
+        "wall_seconds": 13.970326200000272,
+        "gpu_hour_upper_bound": 0.0038806461666667422,
+        "peak_allocated_mib": 170.54541015625,
+        "peak_reserved_mib": 188.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "torch": "2.8.0+cu128",
+        "amp": "bfloat16",
+        "budget_stopped": false
+      },
+      "curve": [
+        {
+          "step": 10,
+          "loss": 0.34094011783599854,
+          "recon": 0.3395635187625885,
+          "temporal": 0.006883180234581232,
+          "lr": 0.00024207669262783443,
+          "seconds": 13.038737299997592,
+          "updates_per_second": 0.7669454311347961,
+          "allocated_mib": 170.54541015625,
+          "reserved_mib": 188.0,
+          "validation": null
+        },
+        {
+          "step": 20,
+          "loss": 0.29046860337257385,
+          "recon": 0.28863248229026794,
+          "temporal": 0.009180473163723946,
+          "lr": 0.00010617008582762769,
+          "seconds": 13.471852599999693,
+          "updates_per_second": 23.08854016459706,
+          "allocated_mib": 170.54541015625,
+          "reserved_mib": 188.0,
+          "validation": null
+        },
+        {
+          "step": 30,
+          "loss": 0.15137240290641785,
+          "recon": 0.14752009510993958,
+          "temporal": 0.019261492416262627,
+          "lr": 3.5999999999999994e-05,
+          "seconds": 13.92443959999946,
+          "updates_per_second": 22.09519937604296,
+          "allocated_mib": 170.54541015625,
+          "reserved_mib": 188.0,
+          "validation": null
+        }
+      ]
+    },
+    "spatial": {
+      "training": {
+        "identity": {
+          "manifest_sha256": "91cba12b492354252dc9e400ec9ee85779d7ccaba97824ce6178ddf7a5866989",
+          "experiment": {
+            "seed": 24017,
+            "updates": 5000,
+            "crop": 128,
+            "batch": 2,
+            "window": 3,
+            "widths": [
+              24,
+              48,
+              96,
+              160,
+              224
+            ],
+            "hidden_channels": 8,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.0001,
+            "temporal_weight": 0.2,
+            "validate_every": 1000,
+            "checkpoint_every": 250,
+            "max_seconds_per_arm": 5400,
+            "checkpoint_temporal_penalty_db": 40,
+            "selection_psnr_margin_db": 0.25,
+            "selection_ssim_margin": 0.005,
+            "blend_weights": [
+              0.35,
+              0.65,
+              0.85
+            ],
+            "arms": [
+              "spatial",
+              "recurrent",
+              "gated",
+              "gated_no_temporal"
+            ]
+          },
+          "arm": "spatial",
+          "split": "smoke",
+          "updates_requested": 30
+        },
+        "updates": 30,
+        "checkpoint": null,
+        "parameters": 2501900,
+        "wall_seconds": 20.89610309999989,
+        "gpu_hour_upper_bound": 0.005804473083333303,
+        "peak_allocated_mib": 208.16162109375,
+        "peak_reserved_mib": 228.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "torch": "2.8.0+cu128",
+        "amp": "bfloat16",
+        "budget_stopped": false
+      },
+      "curve": [
+        {
+          "step": 10,
+          "loss": 0.3397328555583954,
+          "recon": 0.3397328555583954,
+          "temporal": 0.0,
+          "lr": 0.00024207669262783443,
+          "seconds": 20.308864200000244,
+          "updates_per_second": 0.49239582782772656,
+          "allocated_mib": 208.16162109375,
+          "reserved_mib": 228.0,
+          "validation": null
+        },
+        {
+          "step": 20,
+          "loss": 0.2958046495914459,
+          "recon": 0.2958046495914459,
+          "temporal": 0.0,
+          "lr": 0.00010617008582762769,
+          "seconds": 20.589032200001384,
+          "updates_per_second": 35.692869992145084,
+          "allocated_mib": 208.16162109375,
+          "reserved_mib": 228.0,
+          "validation": null
+        },
+        {
+          "step": 30,
+          "loss": 0.1517469882965088,
+          "recon": 0.1517469882965088,
+          "temporal": 0.0,
+          "lr": 3.5999999999999994e-05,
+          "seconds": 20.83323510000264,
+          "updates_per_second": 40.94955465290787,
+          "allocated_mib": 208.16162109375,
+          "reserved_mib": 228.0,
+          "validation": null
+        }
+      ]
+    }
+  },
+  "resume": {
+    "interrupted_after_step": 10,
+    "resumed_to_step": 20,
+    "passed": true
+  },
+  "inference_training_clip": {
+    "training_clip": "studio_01",
+    "frames": 24,
+    "max_gate": 0.9930961728096008,
+    "inference_ms": 2.683729166771324,
+    "fixed_blend_mean_ms": 0.10392083337743922
+  },
+  "unit_tests": {
+    "count": 7,
+    "passed": true
+  }
+}

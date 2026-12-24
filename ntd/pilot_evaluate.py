@@ -11,9 +11,9 @@ from collections import defaultdict
 import numpy as np
 from skimage.metrics import structural_similarity
 
-from data import MANIFEST, ROOT, SPP, atomic_json, frame_path, read_frame
-from phase1 import profile
-from previews import calibration_figure, comparison, display, image, reprojection, video
+from ntd.pilot_data import MANIFEST, ROOT, SPP, atomic_json, frame_path, read_frame
+from ntd.pilot_cli import profile
+from ntd.previews import calibration_figure, comparison, display, image, reprojection, video
 
 
 def history_grid(a, previous):

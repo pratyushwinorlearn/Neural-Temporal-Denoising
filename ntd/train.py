@@ -9,7 +9,7 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from data import atomic_json
+from ntd.pilot_data import atomic_json, digest
 from ntd.corpus import ARTIFACTS, DATASET, MANIFEST_SHA, SPP, specs
 from ntd.model import ARM_NAMES, CONFIG, Denoiser, display_torch, objective, rollout, sampling_grid, warp
 from ntd.packing import read_pack
@@ -97,6 +97,8 @@ def train(arm, packs, validation, root, steps, smoke=False):
     identity = {'manifest_sha256': MANIFEST_SHA, 'experiment': CONFIG, 'arm': arm,
                 'split': data_split, 'updates_requested': steps}
     checkpoint_path = folder / 'latest.pt'
+    best_path = folder / 'best.pt'
+    best_pending = folder / 'best.next.pt'
     best = {'selection_score': -math.inf}
     done, previous_seconds, peak_allocated, peak_reserved = 0, 0., 0, 0
     if checkpoint_path.is_file():
@@ -107,6 +109,12 @@ def train(arm, packs, validation, root, steps, smoke=False):
         previous_seconds, peak_allocated, peak_reserved = state['seconds'], state['peak_allocated'], state['peak_reserved']
         model.load_state_dict(state['model'])
         optimizer.load_state_dict(state['optimizer'])
+    if best_pending.exists():
+        pending = torch.load(best_pending, map_location='cpu', weights_only=True)
+        if pending['identity'] == identity and pending['validation'] == best:
+            best_pending.replace(best_path)
+        else:
+            best_pending.unlink()
     if done >= steps and (folder / 'summary.json').is_file():
         print(f'{arm}: verified resume at step {done}', flush=True)
         return
@@ -126,7 +134,8 @@ def train(arm, packs, validation, root, steps, smoke=False):
             log.write(json.dumps(row) + '\n')
         interval = 10 if smoke else 100
         totals = torch.zeros(3, device='cuda')
-        for update in range(done + 1, steps + 1):
+        end = done if previous_seconds >= limit else steps
+        for update in range(done + 1, end + 1):
             phase = (update - 1) / max(1, steps - 1)
             lr = CONFIG['learning_rate'] * min(1., update / (10 if smoke else 100)) * (.12 + .88 * (.5 + .5 * math.cos(math.pi * phase)))
             optimizer.param_groups[0]['lr'] = lr
@@ -146,7 +155,7 @@ def train(arm, packs, validation, root, steps, smoke=False):
                 metrics = validate(model, validation)
                 if metrics['selection_score'] > best['selection_score']:
                     best = {'step': update, **metrics}
-                    checkpoint(folder / 'best.pt', {'model': model.state_dict(), 'identity': identity, 'validation': best})
+                    checkpoint(best_pending, {'model': model.state_dict(), 'identity': identity, 'validation': best})
             if update % interval == 0 or due or over_budget:
                 averages = (totals / (update - last_step)).tolist()
                 if not all(math.isfinite(x) for x in averages):
@@ -163,7 +172,7 @@ def train(arm, packs, validation, root, steps, smoke=False):
                 print(arm, json.dumps(row, allow_nan=False), flush=True)
                 last_time, last_step = now, update
                 totals.zero_()
-            if update % CONFIG['checkpoint_every'] == 0 or due or over_budget:
+            if update % CONFIG['checkpoint_every'] == 0 or metrics is not None or due or over_budget:
                 torch.cuda.synchronize()
                 peak_allocated = max(peak_allocated, torch.cuda.max_memory_allocated())
                 peak_reserved = max(peak_reserved, torch.cuda.max_memory_reserved())
@@ -171,6 +180,8 @@ def train(arm, packs, validation, root, steps, smoke=False):
                 checkpoint(checkpoint_path, {'identity': identity, 'step': update, 'best': best,
                                              'model': model.state_dict(), 'optimizer': optimizer.state_dict(),
                                              'seconds': elapsed, 'peak_allocated': peak_allocated, 'peak_reserved': peak_reserved})
+                if best_pending.exists():
+                    best_pending.replace(best_path)
             done = update
             if over_budget:
                 break
@@ -192,10 +203,22 @@ def main():
     parser.add_argument('--out', type=Path, default=ARTIFACTS / 'models')
     parser.add_argument('--arm', default='all', choices=(*ARM_NAMES, 'all'))
     parser.add_argument('--steps', type=int, default=CONFIG['updates'])
+    parser.add_argument('--seed', type=int, default=CONFIG['seed'])
     parser.add_argument('--smoke', action='store_true')
     args = parser.parse_args()
-    if args.steps < 1:
-        parser.error('Training needs at least one update')
+    if args.steps < 1 or args.seed < 0:
+        parser.error('Training needs at least one update and a nonnegative seed')
+    CONFIG['seed'] = args.seed
+    training_index = (args.dataset / 'packed/studio_01/index.json' if args.smoke
+                      else args.dataset / 'index-all.json')
+    source = {'index_sha256': digest(training_index), 'manifest_sha256': MANIFEST_SHA}
+    data_lock = args.out / 'dataset_lock.json'
+    if data_lock.exists():
+        if json.loads(data_lock.read_text(encoding='utf-8')) != source:
+            raise ValueError('Training corpus changed. Use a new checkpoint directory.')
+    else:
+        args.out.mkdir(parents=True, exist_ok=True)
+        atomic_json(data_lock, source)
     setup_cuda()
     training = specs('train')[:1] if args.smoke else specs('train')
     packs = [read_pack(args.dataset, spec) for spec in training]

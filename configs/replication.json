@@ -1,0 +1,6 @@
+{
+  "seed": 48211,
+  "updates": 5000,
+  "arms": ["spatial", "validation-selected temporal"],
+  "protocol": "Repeat the matched comparison using the same data, crop policy, update budget, and validation-only checkpoint score. Freeze the two checkpoints before test evaluation."
+}

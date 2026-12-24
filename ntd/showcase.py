@@ -7,12 +7,12 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
-from data import ROOT, atomic_json
+from ntd.pilot_data import ROOT, atomic_json
 from ntd.benchmark import BENCHMARKS, SHOWCASE
 from ntd.corpus import ARTIFACTS, MANIFEST, SEQUENCES, SPP
-from previews import board, image, title
+from ntd.previews import board, image, title
 
 ASSETS = ROOT / 'demo/assets'
 VIDEO = ARTIFACTS / 'showcase'
@@ -56,13 +56,30 @@ def encode_clip(frames, labels, seq, output):
             raise RuntimeError(f'Could not encode {output.name}')
 
 
+def montage(folder, sequences):
+    playlist = folder / 'showcase.concat'
+    playlist.write_text(''.join(f"file '{seq['id']}.mp4'\n" for seq in sequences for _ in range(3)),
+                        encoding='utf-8')
+    try:
+        subprocess.run([shutil.which('ffmpeg'), '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat',
+                        '-safe', '1', '-i', str(playlist), '-c:v', 'copy', '-an', '-movflags', '+faststart',
+                        str(folder / 'ntd_showcase.mp4')], check=True)
+    finally:
+        playlist.unlink()
+
+
 def export(benchmarks, assets, video):
     lock = json.loads((benchmarks / 'locked_selection.json').read_text(encoding='utf-8'))
     test = json.loads((benchmarks / 'test_summary.json').read_text(encoding='utf-8'))
     selected = lock['selected_temporal']
     methods = ['raw', 'oidn', 'spatial', selected, 'reference']
     sequences = []
-    for seq in MANIFEST['showcase']:
+    crops = Image.new('RGB', (875, 645), '#fafaf8')
+    draw = ImageDraw.Draw(crops)
+    title(draw, (18, 14), 'Held-out frames at 2 spp', 22, '#202527')
+    for j, method in enumerate(methods):
+        title(draw, (166 + j * 140, 51), LABELS[method].split(' · ')[0], 14, '#3e4a4b')
+    for i, seq in enumerate(MANIFEST['showcase']):
         folder = assets / seq
         folder.mkdir(parents=True, exist_ok=True)
         with np.load(SHOWCASE / f'{seq}.npz', allow_pickle=False) as arrays:
@@ -81,6 +98,12 @@ def export(benchmarks, assets, video):
             video.mkdir(parents=True, exist_ok=True)
             encode_clip([arrays[f'{method}_2'] for method in methods[:-1]] + [reference],
                         [LABELS[name] for name in methods], seq, video / f'{seq}.mp4')
+            y = 76 + i * 140
+            title(draw, (18, y + 5), seq.replace('_', ' '), 14, '#202527')
+            title(draw, (18, y + 27), 'Frame 12 · 128 px crop', 12, '#565e60')
+            for j, method in enumerate(methods):
+                frame = reference[11] if method == 'reference' else arrays[f'{method}_2'][11]
+                crops.paste(image(frame[64:192, 64:192]), (166 + j * 140, y))
         sequences.append({'id': seq, 'family': SEQUENCES[seq]['family'], 'condition': SEQUENCES[seq]['condition']})
         print('EXPORTED', seq, flush=True)
     rows = []
@@ -98,6 +121,10 @@ def export(benchmarks, assets, video):
         'methods': [{'id': name, 'label': LABELS[name]} for name in methods], 'metrics': rows,
         'test_sequences': len({r['sequence'] for r in test['by_sequence']}),
     })
+    figures = ROOT / 'docs/figures'
+    figures.mkdir(parents=True, exist_ok=True)
+    crops.save(figures / 'heldout_crops.png')
+    montage(video, sequences)
 
 
 def main():

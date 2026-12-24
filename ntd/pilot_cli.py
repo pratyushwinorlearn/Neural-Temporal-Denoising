@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from time import perf_counter
 
-from data import MANIFEST, ROOT, atomic_json, checked_metadata, frame_path
+from ntd.pilot_data import MANIFEST, ROOT, atomic_json, checked_metadata, frame_path
 
 BLENDER = Path('C:/Program Files/Blender Foundation/Blender 5.1/blender.exe')
 
@@ -26,7 +26,7 @@ def profile(output):
             })
     standard = [item for item in samples if not item['has_256_spp']]
     convergence = [item for item in samples if item['has_256_spp']]
-    scale = json.loads((ROOT / 'scale_manifest.json').read_text(encoding='utf-8'))
+    scale = json.loads((ROOT / 'configs/pilot_scale_manifest.json').read_text(encoding='utf-8'))
     frames = sum(len(f['sequences']) for f in scale['families']) * scale['frames_per_sequence']
     mean_s = statistics.mean(r['seconds'] for r in standard)
     mean_b = statistics.mean(r['bytes'] for r in standard)
@@ -52,18 +52,18 @@ def main():
     parser.add_argument('command', choices=('calibrate', 'profile', 'pilot', 'frame', 'evaluate', 'verify'))
     parser.add_argument('--blender', type=Path, default=BLENDER)
     parser.add_argument('--output', type=Path, default=ROOT / 'pilot')
-    parser.add_argument('--results', type=Path, default=ROOT / 'results')
+    parser.add_argument('--results', type=Path, default=ROOT / 'benchmarks/pilot')
     parser.add_argument('--repeat', type=Path, default=ROOT / 'pilot/repeat')
     parser.add_argument('--sequence')
     parser.add_argument('--frame', type=int)
     args = parser.parse_args()
     output = args.output.resolve()
     if args.command == 'verify':
-        from verify import verify
+        from ntd.pilot_verify import verify
         verify(output, args.repeat.resolve(), args.results.resolve())
         return
     if args.command == 'evaluate':
-        from evaluate import evaluate
+        from ntd.pilot_evaluate import evaluate
         evaluate(output, args.results.resolve())
         return
     if args.command == 'frame':
@@ -80,7 +80,7 @@ def main():
     cmd = [str(args.blender.resolve()), '-b', '--factory-startup', '-t', '6', '--python-exit-code', '1']
     if args.command == 'calibrate':
         cmd.append('--debug-cycles')
-    cmd += ['--python', str(ROOT / 'render.py'), '--', args.command, str(output)]
+    cmd += ['--python', str(ROOT / 'ntd/cycles.py'), '--', args.command, str(output)]
     if args.command == 'frame':
         cmd += ['--sequence', args.sequence, '--frame', str(args.frame)]
     basename = args.command if args.command != 'frame' else f'frame-{args.sequence}-{args.frame:04d}'

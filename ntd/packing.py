@@ -8,8 +8,8 @@ from time import sleep
 
 import numpy as np
 
-from data import atomic_json, frame_path
-from evaluate import history_grid
+from ntd.pilot_data import atomic_json, frame_path
+from ntd.pilot_evaluate import history_grid
 from ntd.corpus import DATASET, FRAMES, MANIFEST, MANIFEST_SHA, REF, SPP, frame_arrays, levels, metadata, seed, specs
 
 PACK_VERSION = 1

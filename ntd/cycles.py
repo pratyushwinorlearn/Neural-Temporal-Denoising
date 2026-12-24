@@ -1,4 +1,4 @@
-"""Blender 5.1 background worker. Use phase1.py to launch it."""
+"""Blender 5.1 background worker. Use python -m ntd.pilot_cli to launch the pilot."""
 
 import argparse
 import json
@@ -10,16 +10,16 @@ from time import perf_counter
 
 import bpy
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.append(str(ROOT / '.venv/Lib/site-packages'))
 import numpy as np
 import OpenEXR
 
-from data import MANIFEST, MANIFEST_PATH, SPP, atomic_json, checked_metadata, digest, frame_path, seed
-from geometry import raster
-from oidn import OIDN
-from scenes import BUILDERS
+from ntd.pilot_data import MANIFEST, MANIFEST_PATH, SPP, atomic_json, checked_metadata, digest, frame_path, seed
+from ntd.geometry import raster
+from ntd.oidn import OIDN
+from ntd.pilot_scenes import BUILDERS
 
 
 def setup(family, width, height):
@@ -225,7 +225,7 @@ def main():
             'sample_clamp_direct': 0, 'sample_clamp_indirect': 0,
             'motion_blur': False, 'depth_of_field': False, 'exposure_stops': 0, 'linear_space': 'Linear Rec.709',
         }
-        files = ('pilot_manifest.json', 'scenes.py', 'geometry.py', 'render.py', 'oidn.py', 'data.py')
+        files = ('configs/pilot_manifest.json', 'ntd/pilot_scenes.py', 'ntd/geometry.py', 'ntd/cycles.py', 'ntd/oidn.py', 'ntd/pilot_data.py')
         run_id = ':'.join([settings['build_hash'], oidn.version, *(digest(ROOT / f) for f in files)])
         try:
             for spec in MANIFEST['sequences']:

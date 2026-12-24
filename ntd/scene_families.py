@@ -6,7 +6,7 @@ import random
 import bpy
 from mathutils import Vector
 
-from scenes import BUILDERS, aim, animate, area, box, camera, cylinder, material, ring, sphere
+from ntd.pilot_scenes import BUILDERS, aim, animate, area, box, camera, cylinder, material, ring, sphere
 
 
 def ground(name, mat):

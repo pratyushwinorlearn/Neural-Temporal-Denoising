@@ -6,7 +6,7 @@ import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from data import SPP
+from ntd.pilot_data import SPP
 
 
 def display(rgb):

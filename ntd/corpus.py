@@ -5,7 +5,7 @@ import json
 
 import numpy as np
 
-from data import ROOT, digest, frame_path, seed as pilot_seed
+from ntd.pilot_data import ROOT, digest, frame_path, seed as pilot_seed
 
 MANIFEST_PATH = ROOT / 'configs/dataset_manifest.json'
 MANIFEST = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))

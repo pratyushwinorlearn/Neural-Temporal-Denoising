@@ -6,8 +6,10 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-MANIFEST_PATH = ROOT / 'pilot_manifest.json'
+from ntd.render_compat import accepts
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST_PATH = ROOT / 'configs/pilot_manifest.json'
 MANIFEST = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
 SPP = (1, 2, 4)
 FEATURES = ('depth', 'normal', 'albedo', 'valid', 'backward_flow', 'history_in_bounds', 'history_visible')
@@ -36,7 +38,7 @@ def checked_metadata(path, sequence_id, frame, run_id=None):
     meta = json.loads(path.with_suffix('.json').read_text(encoding='utf-8'))
     if (meta['sequence_id'] != sequence_id or meta['frame_id'] != frame
             or meta['manifest_sha256'] != digest(MANIFEST_PATH)
-            or (run_id is not None and meta['run_id'] != run_id)
+            or (run_id is not None and not accepts(meta['run_id'], run_id, 'pilot'))
             or meta['sha256'] != digest(path)):
         raise ValueError(f'Frame verification failed: {path}')
     return meta

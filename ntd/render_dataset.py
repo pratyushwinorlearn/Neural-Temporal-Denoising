@@ -12,12 +12,13 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np
 
-import render as cycles
-from data import atomic_json, checked_metadata, digest, frame_path
-from geometry import camera_matrices, raster
+from ntd import cycles
+from ntd.render_compat import accepts
+from ntd.pilot_data import atomic_json, checked_metadata, digest, frame_path
+from ntd.geometry import camera_matrices, raster
 from ntd import scene_families
 from ntd.corpus import FRAMES, MANIFEST, MANIFEST_SHA, SEQUENCES, SPP, levels, metadata, seed, specs
-from oidn import OIDN
+from ntd.oidn import OIDN
 
 
 def reuse(pilot, spec, frame, expected, camera):
@@ -38,7 +39,7 @@ def store(scene, out, pilot, spec, frame, oidn, settings, fingerprint):
     path = frame_path(out, spec['id'], frame)
     try:
         info = metadata(out, spec, frame)
-        if info['fingerprint'] != fingerprint:
+        if not accepts(info['fingerprint'], fingerprint, 'final'):
             raise ValueError('Renderer fingerprint changed')
     except (OSError, ValueError, KeyError, TypeError):
         pass
@@ -123,7 +124,7 @@ def main():
         oidn = OIDN(blender.binary_path)
         fingerprint = ':'.join([blender.build_hash.decode(), oidn.version, MANIFEST_SHA, *(
             digest(ROOT / path) for path in ('ntd/render_dataset.py', 'ntd/scene_families.py', 'ntd/corpus.py',
-                                            'scenes.py', 'geometry.py', 'render.py', 'oidn.py', 'data.py'))])
+                                            'ntd/pilot_scenes.py', 'ntd/geometry.py', 'ntd/cycles.py', 'ntd/oidn.py', 'ntd/pilot_data.py'))])
         try:
             for spec in specs(args.split):
                 if args.sequence and args.sequence != spec['id']:
@@ -154,7 +155,7 @@ def main():
 
 def ready(out, spec, frame, fingerprint):
     try:
-        return metadata(out, spec, frame)['fingerprint'] == fingerprint
+        return accepts(metadata(out, spec, frame)['fingerprint'], fingerprint, 'final')
     except (OSError, ValueError, KeyError, TypeError):
         return False
 

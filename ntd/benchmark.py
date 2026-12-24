@@ -11,13 +11,13 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from data import ROOT, atomic_json, digest
-from evaluate import history_grid, mae, spatial, warp as warp_numpy
+from ntd.pilot_data import ROOT, atomic_json, digest
+from ntd.pilot_evaluate import history_grid, mae, spatial, warp as warp_numpy
 from ntd.corpus import ARTIFACTS, DATASET, FRAMES, MANIFEST, MANIFEST_SHA, REF, SPP, frame_arrays, specs
 from ntd.model import ARM_NAMES, CONFIG, Denoiser, step, warp
 from ntd.packing import read_pack, tone
 from ntd.train import extract, gpu, setup_cuda
-from previews import display
+from ntd.previews import display
 
 BENCHMARKS = ROOT / 'benchmarks'
 SHOWCASE = ARTIFACTS / 'showcase-frames'
@@ -27,9 +27,13 @@ def srgb(a):
     return np.where(a <= .0031308, 12.92 * a, 1.055 * np.maximum(a, 0) ** (1 / 2.4) - .055)
 
 
-def begin_models(root):
+def begin_models(root, arms=ARM_NAMES, dataset_sha=None):
+    if dataset_sha is not None:
+        lock = json.loads((root / 'dataset_lock.json').read_text(encoding='utf-8'))
+        if lock != {'index_sha256': dataset_sha, 'manifest_sha256': MANIFEST_SHA}:
+            raise ValueError('Checkpoint training corpus differs from the verified evaluation corpus')
     models, provenance = {}, {}
-    for arm in ARM_NAMES:
+    for arm in arms:
         path = root / arm / 'best.pt'
         checkpoint = torch.load(path, map_location='cpu', weights_only=True)
         identity = checkpoint['identity']
@@ -88,16 +92,20 @@ def fixed_blend(oidn, grid, safe, alpha):
 
 
 def records(spec, budget, method, prediction, ref, previous_grids, disocclusion, reference512, render_timing,
-            inference_timing, oidn_timing, reference_timing, peak):
+            inference_timing, oidn_timing, reference_timing, peak, gate=None):
     rows = []
     for i, (pred, truth) in enumerate(zip(prediction, ref)):
         residual = pred - truth
-        temporal = warped = disoccluded = psnr512 = ssim512 = None
+        temporal = warped = disoccluded = psnr512 = ssim512 = retention = None
         if i:
             temporal = mae(residual - (prediction[i - 1] - ref[i - 1]))
             grid, safe = previous_grids[i - 1]
             warped = mae(residual - warp_numpy(prediction[i - 1] - ref[i - 1], grid), safe)
             disoccluded = mae(residual, disocclusion[i])
+            if gate is not None:
+                retention = mae(gate[i], safe)
+                if gate[i][~safe].any():
+                    raise ValueError(f'Gate retained invalid history for {spec["id"]}/{i + 1}')
         if i in reference512:
             check = spatial(pred, reference512[i])
             psnr512, ssim512 = check['psnr_db'], check['ssim']
@@ -106,6 +114,7 @@ def records(spec, budget, method, prediction, ref, previous_grids, disocclusion,
             'split': spec['split'], 'frame': i + 1, 'spp': budget, 'method': method,
             **spatial(pred, truth), 'temporal_mae': temporal, 'warped_temporal_mae': warped,
             'disocclusion_mae': disoccluded, 'psnr_512_db': psnr512, 'ssim_512': ssim512,
+            'gate_mean_on_valid_history': retention,
             'render_ms': render_timing[i] * 1000, 'inference_ms': inference_timing[i] * 1000,
             'oidn_ms': oidn_timing[i] * 1000,
             'total_ms': (render_timing[i] + inference_timing[i] + oidn_timing[i]) * 1000,
@@ -114,7 +123,7 @@ def records(spec, budget, method, prediction, ref, previous_grids, disocclusion,
     return rows
 
 
-def suite(dataset, models, split, blends, locked=None):
+def suite(dataset, models, split, blends, locked=None, classics=True):
     rows = []
     for spec in specs(split):
         frames, metadata = zip(*(frame_arrays(dataset, spec, t, verify=True) for t in FRAMES))
@@ -127,26 +136,27 @@ def suite(dataset, models, split, blends, locked=None):
         export = {'reference': ref, 'disocclusion': disocclusion} if locked and spec['id'] in MANIFEST['showcase'] else None
         for budget in SPP:
             inputs, _, grid, safe = gpu([extract(pack, budget)])
-            raw = np.stack([a[f'rgb_{budget}'] for a in frames])
-            oidn = np.stack([a[f'oidn_{budget}'] for a in frames])
             render_times = [info['renders'][str(budget)]['render_seconds_including_exr_write'] for info in metadata]
             oidn_times = [info['renders'][str(budget)]['oidn_seconds'] for info in metadata]
             zero = [0.] * len(frames)
 
-            def accumulate(method, rgb, inference_times, oidn_cost=zero, peak=0.):
+            def accumulate(method, rgb, inference_times, oidn_cost=zero, peak=0., gate=None):
                 rows.extend(records(spec, budget, method, rgb, ref, history, disocclusion, ref512,
-                                    render_times, inference_times, oidn_cost, ref_ms, peak))
+                                    render_times, inference_times, oidn_cost, ref_ms, peak, gate))
                 if export is not None and method in ('raw', 'oidn', 'spatial', locked['selected_temporal']):
                     export[f'{method}_{budget}'] = rgb
 
-            accumulate('raw', display(raw), zero)
-            accumulate('oidn', display(oidn), zero, oidn_times)
-            for alpha in blends:
-                rgb, times = fixed_blend(oidn, grid, safe, alpha)
-                accumulate(f'fixed_{alpha:.2f}', rgb, times, oidn_times)
+            if classics:
+                raw = np.stack([a[f'rgb_{budget}'] for a in frames])
+                oidn = np.stack([a[f'oidn_{budget}'] for a in frames])
+                accumulate('raw', display(raw), zero)
+                accumulate('oidn', display(oidn), zero, oidn_times)
+                for alpha in blends:
+                    rgb, times = fixed_blend(oidn, grid, safe, alpha)
+                    accumulate(f'fixed_{alpha:.2f}', rgb, times, oidn_times)
             for name, model in models.items():
                 rgb, times, gate, peak = inference(model, inputs, grid, safe)
-                accumulate(name, rgb, times, peak=peak)
+                accumulate(name, rgb, times, peak=peak, gate=gate if model.gated else None)
                 if export is not None and name == locked['gate_model']:
                     export[f'gate_{budget}'] = gate
                 if locked and name == locked['selected_temporal']:
@@ -161,7 +171,7 @@ def suite(dataset, models, split, blends, locked=None):
 
 SCORES = ('psnr_db', 'ssim', 'temporal_mae', 'warped_temporal_mae', 'disocclusion_mae',
           'psnr_512_db', 'ssim_512', 'render_ms', 'inference_ms', 'oidn_ms', 'total_ms',
-          'reference_render_ms', 'inference_peak_incremental_mib')
+          'reference_render_ms', 'inference_peak_incremental_mib', 'gate_mean_on_valid_history')
 
 
 def groups(rows, keys):
@@ -227,7 +237,7 @@ def main():
     if args.split == 'validation' and lock_path.exists():
         parser.error('Selection is already frozen. Use a new --out directory for an independent experiment.')
     setup_cuda()
-    models, provenance = begin_models(args.models)
+    models, provenance = begin_models(args.models, dataset_sha=digest(integrity))
     if args.split == 'test':
         locked = json.loads(lock_path.read_text(encoding='utf-8'))
         if (locked['dataset_manifest_sha256'] != MANIFEST_SHA

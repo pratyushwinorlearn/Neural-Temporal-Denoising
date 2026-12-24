@@ -4,8 +4,9 @@ import argparse
 import functools
 import http.server
 import webbrowser
+from pathlib import Path
 
-from data import ROOT
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():

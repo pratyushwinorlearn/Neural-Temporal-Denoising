@@ -11,13 +11,13 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-from data import ROOT, atomic_json, frame_path
-from evaluate import mae, spatial
+from ntd.pilot_data import ROOT, atomic_json, frame_path
+from ntd.pilot_evaluate import mae, spatial
 from ntd.benchmark import BENCHMARKS
 from ntd.corpus import ARTIFACTS, DATASET, FRAMES, MANIFEST, MANIFEST_SHA, REF, SEQUENCES, specs, frame_arrays, metadata
 from ntd.model import ARM_NAMES
 from ntd.showcase import LABELS
-from previews import display
+from ntd.previews import display
 
 
 def coherent_motion(arrays):
