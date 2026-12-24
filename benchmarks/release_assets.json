@@ -2,8 +2,8 @@
   "packages": [
     {
       "name": "ntd-showcase.zip",
-      "sha256": "dfb93c7bf2f261f33f3c0823631df813510d8baab839945adb3033caaa346ec3",
-      "bytes": 13088936
+      "sha256": "aa5da984c03027845e064561294de6c22550f483ea422607014e879f9cf7b186",
+      "bytes": 13088961
     },
     {
       "name": "ntd-checkpoints.zip",
@@ -14,6 +14,16 @@
       "name": "ntd-demo-assets.zip",
       "sha256": "95f4bb326201039da1b0ec51386f8f409b2f5a9cb1b585d79be8c8972cf84f31",
       "bytes": 47135851
+    },
+    {
+      "name": "ntd-replay-sample.zip",
+      "sha256": "f7435f4d9b0e6568e018262679cdec0687ef044b932783eb58c77e5fe5b8384b",
+      "bytes": 140228443
+    },
+    {
+      "name": "ntd-linkedin.zip",
+      "sha256": "0d8092e8c74da0b9e673d0c5110d766737e31832461c4e8fb657f37975a8941f",
+      "bytes": 4036796
     }
   ],
   "silent_clips": [

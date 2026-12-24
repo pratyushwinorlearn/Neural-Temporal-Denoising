@@ -1,46 +1,47 @@
 # Neural Temporal Denoising
 
-We tested whether a small U-Net can use earlier frames to reduce flicker in low-sample Cycles renders. The dataset has 960 frames, with whole scene families assigned to train, validation, or test. We compared 2.50M-parameter framewise, recurrent, and gated U-Nets with raw RGB, OIDN, and fixed temporal blending.
+We rendered 960 Cycles frames to test whether a 2.50M-parameter gated U-Net can use earlier frames to reduce flicker. At 2 samples per pixel (spp), it cut warped temporal error by **54.0% and 57.1%** against a matched framewise U-Net across two seeds. Entire scene families were held out for testing.
 
-At 2 spp, the gate cut warped temporal error by 54.0% in the main run and 57.1% in a repeat with a different seed, both against the framewise U-Net. Rendering and reconstruction took 41.7 ms per frame in the main gated run. Fixed OIDN blending led on spatial quality with 33.50 dB PSNR. The gated model scored 28.05 dB.
+Fixed blending with **OIDN 2.4.1** won on spatial PSNR at every sample budget. The gated model took less time per frame on the test machine and gave up spatial quality. At 4 spp, the second-seed gated model also scored **0.41 dB below its framewise control**.
 
-![Crops from the held-out test clips](docs/figures/heldout_crops.png)
+| Method at 2 spp | PSNR | Warped temporal MAE | Render + reconstruction |
+| --- | ---: | ---: | ---: |
+| Gated U-Net | 28.05 dB | 0.00840 | 41.66 ms/frame |
+| OIDN 2.4.1 | 32.68 dB | 0.01420 | 78.85 ms/frame |
+| Fixed OIDN blend | 33.50 dB | 0.00970 | 78.95 ms/frame |
 
-[Final report](FINAL_REPORT.md) · [Held-out metrics](benchmarks/test_summary.json) · [Dataset manifest](configs/dataset_manifest.json) · [Checkpoint and demo archives](benchmarks/release_assets.json)
+[Final report](FINAL_REPORT.md) · [Held-out metrics](benchmarks/test_summary.json) · [Training and metric audit](benchmarks/release_audit.json) · [Dataset manifest](configs/dataset_manifest.json)
 
-## Open the local demo
+## Demo
 
-Double-click [Launch Demo.cmd](<Launch Demo.cmd>) to open the viewer on localhost. Pause on any frame, zoom in, or drag the divider to compare two methods on that frame. You can also show error against the reference, the learned history weight, or newly visible pixels. On a fresh checkout, unpack `ntd-demo-assets.zip` in the repository root or build the demo assets with the commands below. The [12-second silent video](docs/media/ntd_showcase.mp4) shows four held-out clips.
+Watch the [12-second silent comparison](docs/media/ntd_showcase.mp4) or inspect the [test-clip crops](docs/figures/heldout_crops.png). To use the local split viewer on Windows, extract `ntd-demo-assets.zip` into the repository root and double-click [Launch Demo.cmd](<Launch Demo.cmd>).
 
-## Reproduce on Windows
+| OIDN and gated U-Net | Learned history weight |
+| --- | --- |
+| ![Paused comparison of OIDN and the gated U-Net](docs/figures/demo_comparison.jpg) | ![History gate on a held-out night courtyard clip](docs/figures/demo_gate.jpg) |
 
-You'll need Blender 5.1.1 with its bundled OIDN DLL, CPython 3.13, and an RTX 4060 with CUDA. Put FFmpeg and FFprobe on PATH, then open PowerShell in the repository root.
+## Replay the frozen checkpoint on Windows
+
+You need CPython 3.13 and an NVIDIA GPU with CUDA and bfloat16 support. The benchmark used an RTX 4060 Laptop GPU. Download `ntd-checkpoints.zip`, `ntd-replay-sample.zip`, and `SHA256SUMS.txt` from the release and put them in `artifacts/release/`. Run this from the checkout in PowerShell.
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-cuda.txt -r configs/requirements-plots.txt
-
-.\scripts\Render-Dataset.ps1
-.\.venv\Scripts\python.exe -m ntd.packing
-.\.venv\Scripts\python.exe -m unittest discover -s tests
-.\.venv\Scripts\python.exe -m ntd.train --smoke --steps 30 --out artifacts/smoke
-.\.venv\Scripts\python.exe -m ntd.train
-
-$run = 'artifacts/reproduction'
-.\.venv\Scripts\python.exe -m ntd.benchmark validation --out $run
-.\scripts\Train-Replication.ps1 -Benchmarks $run
-.\.venv\Scripts\python.exe -m ntd.benchmark test --out $run
-.\.venv\Scripts\python.exe -m ntd.replication test --benchmarks $run
-.\.venv\Scripts\python.exe -m ntd.replay --benchmarks $run
-.\.venv\Scripts\python.exe -m ntd.analyze --benchmarks $run --figures artifacts/reproduction/figures
-.\.venv\Scripts\python.exe -m ntd.showcase --benchmarks $run
-& '.\Launch Demo.cmd'
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-cuda.txt
+$release = 'artifacts/release'
+$checksums = Get-Content "$release/SHA256SUMS.txt"
+foreach ($asset in 'ntd-checkpoints.zip', 'ntd-replay-sample.zip') {
+    $hash = (Get-FileHash -LiteralPath "$release/$asset").Hash.ToLowerInvariant()
+    if ("$hash  $asset" -notin $checksums) { throw "Checksum mismatch for $asset" }
+    Expand-Archive -LiteralPath "$release/$asset" -DestinationPath . -Force
+}
+.\.venv\Scripts\python.exe -m ntd.packing --sequence outdoor_arcade_02
+.\.venv\Scripts\python.exe -m ntd.replay --output artifacts/replay.json
 ```
 
-If Blender is installed elsewhere, pass `-Blender 'D:\path\blender.exe'` to the render script. Render and training jobs resume from verified files. Run validation before the test command so it can lock the model selection. To replay the committed benchmark, run `python -m ntd.replay` in the original workspace with the verified dataset and saved checkpoints.
+The checkpoint ZIP includes the six selected inference weights and their validation records. The replay ZIP contains one 24-frame test clip and the locked dataset index. Replay compares that clip with the saved per-frame PSNR and writes its check to `artifacts/replay.json`. For the full render and benchmark commands, see the [reproduction section](FINAL_REPORT.md#reproducibility-and-phase-1-provenance).
 
-Git ignores the generated data, optimizer state, web atlases, and release ZIPs. The local release folder has separate ZIPs for the clips, inference checkpoints, and demo assets, with a checksum for each. Renders made on another machine or driver may differ at floating-point precision. Check the frame archives against the hashes in the [dataset audit](benchmarks/dataset_audit.json).
+The [release manifest](benchmarks/release_assets.json) lists the ZIP sizes and SHA-256 checksums. The full dataset is generated locally and its hashes are recorded in the [dataset audit](benchmarks/dataset_audit.json). Raw frames, weights, optimizer state, and release ZIPs stay outside Git.
 
-If you've cleared the cache, run `python -m ntd.packing --sequence outdoor_arcade_02` to rebuild the one clip used for replay, then run `python -m ntd.replay`. To retrain, rebuild the full memory-mapped cache with `python -m ntd.packing`. The demo plays from its exported atlases.
+## License
 
-To rerender one reference frame from scratch, run `./scripts/Render-Dataset.ps1 -Sequence studio_01 -Convergence -Output artifacts/dataset-replay -Pilot artifacts/no-pilot`.
+The project license is pending the owner's decision. The release assets contain project files and results. Third-party tools are installed separately. [Dependency licenses and references](FINAL_REPORT.md#references-and-software)

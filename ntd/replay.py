@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--dataset', type=Path, default=DATASET)
     parser.add_argument('--models', type=Path, default=ARTIFACTS / 'models')
     parser.add_argument('--benchmarks', type=Path, default=BENCHMARKS)
+    parser.add_argument('--output', type=Path, help='Write the replay record outside the benchmark directory')
     args = parser.parse_args()
     locked = json.loads((args.benchmarks / 'locked_selection.json').read_text(encoding='utf-8'))
     if digest(args.dataset / 'index-all.json') != locked['verified_dataset_index_sha256']:
@@ -44,7 +45,9 @@ def main():
                     - expected[t]) for t in FRAMES)
     if error > .12:
         raise AssertionError(f'Maximum frame PSNR replay error is {error:.4f} dB')
-    atomic_json(args.benchmarks / 'replay.json', {
+    output = args.output or args.benchmarks / 'replay.json'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    atomic_json(output, {
         'sequence': args.sequence, 'spp': args.spp, 'model': arm, 'frames': len(a),
         'repeat_max_abs_display_rgb': float(np.max(abs(a - b))), 'max_abs_psnr_difference_db': error,
         'mean_replay_inference_ms': float(np.mean(times) * 1000), 'peak_incremental_mib': peak,

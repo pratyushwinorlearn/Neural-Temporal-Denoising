@@ -47,7 +47,7 @@ Blender 5.1.1 rendered with CUDA on an RTX 4060 Laptop GPU (8188 MiB, NVIDIA dri
 | Framewise U-Net | 48211 | 5,000 | 5,000 | 90.6 | 446 |
 | Gated U-Net | 48211 | 5,000 | 3,000 | 145.9 | 369 |
 
-The six runs took 12.22 minutes in total, including validation and checkpoint handling. That gives an upper bound of about 0.204 GPU-hours. Each primary run reached 5,000 updates. Validation picked step 4,000 for the two gated variants. Between steps 4,000 and 5,000, validation PSNR rose by 0.06 dB for the framewise model and 0.34 dB for the recurrent one. We repeated the framewise control and the selected gated architecture with seed 48211. For both seeds, we chose the checkpoints before evaluating the test set.
+The six runs took 12.22 minutes in total, including validation and checkpoint handling. That gives an upper bound of about 0.204 GPU-hours. All six runs completed 5,000 optimizer updates. The release audit checks the training curves and each final optimizer parameter counter, and matches the selected checkpoint hashes with the pre-test locks. Validation picked step 4,000 for the two primary gated variants. Between steps 4,000 and 5,000, validation PSNR rose by 0.06 dB for the framewise model and 0.34 dB for the recurrent one. We repeated the framewise control and the selected gated architecture with seed 48211. For both seeds, we chose the checkpoints before evaluating the test set. [Release audit](benchmarks/release_audit.json)
 
 On validation, the gate won among the learned models and the fixed blend used a weight of 0.35. Across the three sample budgets, the gated model averaged 27.38 dB PSNR, 0.876 SSIM, and 0.00691 warped temporal MAE. The framewise model averaged 26.09 dB, 0.802, and 0.01533 on those same metrics. OIDN reached 34.36 dB PSNR and 0.967 SSIM. [Primary lock](benchmarks/locked_selection.json), [second-seed lock](benchmarks/replication_lock.json), [validation metrics](benchmarks/validation_summary.json), [training curves](benchmarks/training), [CUDA and resume smoke checks](benchmarks/smoke_checks.json)
 
@@ -61,7 +61,7 @@ We average results over frames within each sequence and also report scores by sc
 
 ## Held-out results
 
-At 2 spp, the gated U-Net cut warped temporal error by 54.0% and gained 0.63 dB PSNR over the framewise model. With a different seed, the gains were 57.1% and 0.37 dB. Fixed OIDN blending had the best spatial scores at all three sample budgets. At 2 spp it scored 5.45 dB above the gated model in PSNR and had 0.00130 higher warped temporal MAE.
+At 2 spp, the gated U-Net cut warped temporal error by 54.0% and gained 0.63 dB PSNR over the framewise model. With a different seed, the gains were 57.1% and 0.37 dB. For each seed, the release audit recomputed the reduction from the mean warped temporal MAE over the same 230 noninitial frames per model. Fixed OIDN blending had the best spatial scores at all three sample budgets. At 2 spp it scored 5.45 dB above the gated model in PSNR and had 0.00130 higher warped temporal MAE.
 
 | Method at 2 spp | PSNR dB | SSIM | Temporal MAE | Warped MAE | Disocclusion MAE | Reconstruct ms | Total ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -82,7 +82,7 @@ These scores average ten held-out sequences. Across the full dataset, the ray ch
 | 2 | 27.42 / 28.05 / 33.50 | 0.01825 / 0.00840 / 0.00970 | 38.99 | 2.67 | 41.66 / 78.95 |
 | 4 | 27.96 / 28.17 / 35.35 | 0.01305 / 0.00745 / 0.00846 | 46.27 | 2.71 | 48.97 / 86.34 |
 
-Rendering the 256 spp reference averaged 492.2 ms per frame, 11.8× as long as the 2 spp gated pipeline at 41.7 ms per frame. Gated inference averaged 2.67 ms on the first run and 3.28 ms on the second. Framewise inference went from 9.14 ms to 3.07 ms, so the latency ranking changed between runs.
+Rendering and reconstruction at 2 spp averaged 41.7 ms per frame for the gated model and 78.9 ms for fixed OIDN blending. The 256 spp reference render took 492.2 ms per frame at a higher sample budget. Gated inference averaged 2.67 ms on the first run and 3.28 ms on the second. Framewise inference went from 9.14 ms to 3.07 ms, so the latency ranking changed between runs.
 
 At 4 spp with the second seed, the gate cut warped temporal MAE from 0.01356 to 0.00749 and lost 0.41 dB PSNR against the framewise model. The gate held spatial quality in some settings. Whether it can do so across sample budgets is still open.
 
@@ -122,6 +122,35 @@ Find the numeric frame bundles at `artifacts/dataset/frames/<sequence>/<frame>.n
 
 Commit `9c7bc56` has the original report, data dictionary, planning decisions, and commands. We kept the pilot's average and per-frame numbers, motion figures, render budget, and silent previews in [benchmarks/pilot](benchmarks/pilot). We moved the mechanism family into training after inspecting it. The outdoor arcade and night courtyard families stayed reserved for test. After rendering, we moved the renderer into the `ntd` package. The compatibility manifest recognizes the earlier fingerprint for that move alone, so the completed archives can still pass the resume check.
 
+### Full run on Windows
+
+The release replay uses the saved weights and one test clip. Follow the [README](README.md#replay-the-frozen-checkpoint-on-windows) for that procedure. To reproduce the full experiment, use Blender 5.1.1 with its bundled OIDN DLL, CPython 3.13, and an NVIDIA GPU with CUDA and bfloat16 support. Put FFmpeg and FFprobe on PATH. From a clean checkout in PowerShell, run the commands below. Use a separate output directory when a prior run's dataset or checkpoint hashes differ.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-cuda.txt -r configs/requirements-plots.txt
+
+.\scripts\Render-Dataset.ps1
+.\.venv\Scripts\python.exe -m ntd.packing
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+.\.venv\Scripts\python.exe -m ntd.train --smoke --steps 30 --out artifacts/smoke
+.\.venv\Scripts\python.exe -m ntd.train
+
+$run = 'artifacts/reproduction'
+.\.venv\Scripts\python.exe -m ntd.benchmark validation --out $run
+.\scripts\Train-Replication.ps1 -Benchmarks $run
+.\.venv\Scripts\python.exe -m ntd.benchmark test --out $run
+.\.venv\Scripts\python.exe -m ntd.replication test --benchmarks $run
+.\.venv\Scripts\python.exe -m ntd.replay --benchmarks $run
+.\.venv\Scripts\python.exe -m ntd.analyze --benchmarks $run --figures artifacts/reproduction/figures
+.\.venv\Scripts\python.exe -m ntd.showcase --benchmarks $run
+& '.\Launch Demo.cmd'
+```
+
+For a non-default Blender install, pass `-Blender 'D:\path\blender.exe'` to the render script. To render a single reference frame without the pilot, use `./scripts/Render-Dataset.ps1 -Sequence studio_01 -Convergence -Output artifacts/dataset-replay -Pilot artifacts/no-pilot`. Independent renders can differ at floating-point precision on other drivers and machines.
+
+### Pilot commands
+
 Use the same toolchain to rebuild or verify the pilot.
 
 ```powershell
@@ -138,7 +167,7 @@ Use the same toolchain to rebuild or verify the pilot.
 
 Chaitanya et al.'s work on recurrent Monte Carlo reconstruction motivated the causal comparison. Zhang et al. study ragged neighborhoods for deep compositing. In this project, each pixel has a flat RGB estimate and one set of features for its primary surface. [Chaitanya et al.](https://research.nvidia.com/publication/2017-07_interactive-reconstruction-monte-carlo-image-sequences-using-recurrent), [Zhang et al.](https://studios.disneyresearch.com/2026/07/16/ragged-neighborhood-attention-for-spatiotemporal-neural-denoising-of-deep-monte-carlo-renderings/)
 
-We built the scenes from original procedural geometry in Blender. The release archives ship project outputs and model weights. Local dependencies include Blender/Cycles, its Apache-2.0 OIDN runtime, and the installed GPL-enabled FFmpeg build. Python packages keep their own license notices, including BSD-3-Clause for PyTorch and MIT-CMU for Pillow. [Intel Open Image Denoise](https://github.com/RenderKit/oidn), [Blender render pass documentation](https://docs.blender.org/manual/en/5.1/render/layers/passes.html)
+We built the scenes from original procedural geometry in Blender. The ZIPs contain project outputs, project configuration, and model weights. They ship without third-party executables, Python wheels, or fonts. Blender uses the GPL, OIDN 2.4.1 uses Apache-2.0, and the local FFmpeg build has GPL features enabled. The installed Python packages carry their own notices, including BSD-3-Clause for PyTorch and MIT-CMU for Pillow. The repository has no project license grant. [Blender licensing](https://docs.blender.org/manual/en/latest/getting_started/about/license.html), [OIDN 2.4.1 license](https://github.com/RenderKit/oidn/blob/v2.4.1/LICENSE.txt), [FFmpeg licensing](https://ffmpeg.org/legal.html), [Blender render pass documentation](https://docs.blender.org/manual/en/5.1/render/layers/passes.html)
 
 ## Résumé bullet
 
