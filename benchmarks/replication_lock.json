@@ -1,0 +1,147 @@
+{
+  "primary_lock_sha256": "de030c8583034d0b5135f21097bc22d8caf45e8970604c12be23ccc9ab2446d0",
+  "dataset_index_sha256": "5be5fabcfe194aa3553d7c0868cd84acc4fcf0eafbbd5d2170f33c3f17934b02",
+  "seed": 48211,
+  "provenance": {
+    "spatial": {
+      "sha256": "cb2097c426409c9a7a580831ab1b8ca6781d5d3cb3ac53acde797bed2500cbfd",
+      "checkpoint_validation": {
+        "step": 5000,
+        "psnr_db": 26.933959197998046,
+        "warped_temporal_mae": 0.01695561856031418,
+        "spatial_mae": 0.0297478549182415,
+        "selection_score": 26.25573445558548
+      },
+      "training": {
+        "identity": {
+          "manifest_sha256": "91cba12b492354252dc9e400ec9ee85779d7ccaba97824ce6178ddf7a5866989",
+          "experiment": {
+            "seed": 48211,
+            "updates": 5000,
+            "crop": 128,
+            "batch": 2,
+            "window": 3,
+            "widths": [
+              24,
+              48,
+              96,
+              160,
+              224
+            ],
+            "hidden_channels": 8,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.0001,
+            "temporal_weight": 0.2,
+            "validate_every": 1000,
+            "checkpoint_every": 250,
+            "max_seconds_per_arm": 5400,
+            "checkpoint_temporal_penalty_db": 40,
+            "selection_psnr_margin_db": 0.25,
+            "selection_ssim_margin": 0.005,
+            "blend_weights": [
+              0.35,
+              0.65,
+              0.85
+            ],
+            "arms": [
+              "spatial",
+              "recurrent",
+              "gated",
+              "gated_no_temporal"
+            ]
+          },
+          "arm": "spatial",
+          "split": "train",
+          "updates_requested": 5000
+        },
+        "updates": 5000,
+        "checkpoint": {
+          "step": 5000,
+          "psnr_db": 26.933959197998046,
+          "warped_temporal_mae": 0.01695561856031418,
+          "spatial_mae": 0.0297478549182415,
+          "selection_score": 26.25573445558548
+        },
+        "parameters": 2501900,
+        "wall_seconds": 90.63051039999846,
+        "gpu_hour_upper_bound": 0.025175141777777348,
+        "peak_allocated_mib": 446.40625,
+        "peak_reserved_mib": 532.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "torch": "2.8.0+cu128",
+        "amp": "bfloat16",
+        "budget_stopped": false
+      }
+    },
+    "gated": {
+      "sha256": "4c643543e9c93f95a77325bde4f6713ab6886316b8f1ec76e5d203a8d1ec42c5",
+      "checkpoint_validation": {
+        "step": 3000,
+        "psnr_db": 26.99602508544922,
+        "warped_temporal_mae": 0.00687204310670495,
+        "spatial_mae": 0.03162754848599434,
+        "selection_score": 26.72114336118102
+      },
+      "training": {
+        "identity": {
+          "manifest_sha256": "91cba12b492354252dc9e400ec9ee85779d7ccaba97824ce6178ddf7a5866989",
+          "experiment": {
+            "seed": 48211,
+            "updates": 5000,
+            "crop": 128,
+            "batch": 2,
+            "window": 3,
+            "widths": [
+              24,
+              48,
+              96,
+              160,
+              224
+            ],
+            "hidden_channels": 8,
+            "learning_rate": 0.0003,
+            "weight_decay": 0.0001,
+            "temporal_weight": 0.2,
+            "validate_every": 1000,
+            "checkpoint_every": 250,
+            "max_seconds_per_arm": 5400,
+            "checkpoint_temporal_penalty_db": 40,
+            "selection_psnr_margin_db": 0.25,
+            "selection_ssim_margin": 0.005,
+            "blend_weights": [
+              0.35,
+              0.65,
+              0.85
+            ],
+            "arms": [
+              "spatial",
+              "recurrent",
+              "gated",
+              "gated_no_temporal"
+            ]
+          },
+          "arm": "gated",
+          "split": "train",
+          "updates_requested": 5000
+        },
+        "updates": 5000,
+        "checkpoint": {
+          "step": 3000,
+          "psnr_db": 26.99602508544922,
+          "warped_temporal_mae": 0.00687204310670495,
+          "spatial_mae": 0.03162754848599434,
+          "selection_score": 26.72114336118102
+        },
+        "parameters": 2501900,
+        "wall_seconds": 145.89484850000008,
+        "gpu_hour_upper_bound": 0.04052634680555558,
+        "peak_allocated_mib": 368.9775390625,
+        "peak_reserved_mib": 516.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "torch": "2.8.0+cu128",
+        "amp": "bfloat16",
+        "budget_stopped": false
+      }
+    }
+  }
+}
