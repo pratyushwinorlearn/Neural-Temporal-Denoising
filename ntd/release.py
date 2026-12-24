@@ -27,6 +27,7 @@ def file_sha256(path):
 
 
 def zip_files(path, files):
+    files = [*files, (ROOT / 'LICENSE', 'LICENSE'), (ROOT / 'NOTICE.md', 'NOTICE.md')]
     with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=3) as bundle:
         for source, destination in sorted(files, key=lambda x: x[1]):
             entry = zipfile.ZipInfo(destination, date_time=(2026, 1, 1, 0, 0, 0))
@@ -185,7 +186,7 @@ def main():
     draft = [
         '# Neural Temporal Denoising',
         '',
-        'Release draft for owner review. Confirm the project license and publication approval before uploading.',
+        'v1.0.0. The original project software is MIT-licensed. See NOTICE.md for the release artifacts and dependency licenses.',
         '',
         'This release compares a 2.50M-parameter gated U-Net with a matched framewise model on held-out '
         'clips from a 960-frame Cycles dataset. At 2 spp the gate cut warped temporal error by 54–57% '
@@ -205,7 +206,7 @@ def main():
         'See the repository README for setup and FINAL_REPORT.md for the methods and results.',
     ]
     (RELEASE / 'GITHUB_RELEASE_DRAFT.md').write_text('\n'.join(draft) + '\n', encoding='utf-8')
-    for name in ('README.md', 'FINAL_REPORT.md'):
+    for name in ('README.md', 'FINAL_REPORT.md', 'NOTICE.md'):
         verify_links(ROOT / name)
     print('Verified release file links, silent clips, and six ZIPs')
 

@@ -4,6 +4,8 @@ We rendered 960 Cycles frames to test whether a 2.50M-parameter gated U-Net can 
 
 Fixed blending with **OIDN 2.4.1** won on spatial PSNR at every sample budget. The gated model took less time per frame on the test machine and gave up spatial quality. At 4 spp, the second-seed gated model also scored **0.41 dB below its framewise control**.
 
+OIDN ran on the CPU, with a separate visibility-gated blend as the temporal baseline. The timings measure the original hardware and settings at their respective quality levels.
+
 | Method at 2 spp | PSNR | Warped temporal MAE | Render + reconstruction |
 | --- | ---: | ---: | ---: |
 | Gated U-Net | 28.05 dB | 0.00840 | 41.66 ms/frame |
@@ -22,7 +24,7 @@ Watch the [12-second silent comparison](docs/media/ntd_showcase.mp4) or inspect 
 
 ## Replay the frozen checkpoint on Windows
 
-You need CPython 3.13 and an NVIDIA GPU with CUDA and bfloat16 support. The benchmark used an RTX 4060 Laptop GPU. Download `ntd-checkpoints.zip`, `ntd-replay-sample.zip`, and `SHA256SUMS.txt` from the release and put them in `artifacts/release/`. Run this from the checkout in PowerShell.
+You need CPython 3.13 and an NVIDIA GPU with CUDA and bfloat16 support. The benchmark used an RTX 4060 Laptop GPU. Download `ntd-checkpoints.zip`, `ntd-replay-sample.zip`, and `SHA256SUMS.txt` from the [v1.0.0 release](https://github.com/pratyushwinorlearn/Neural-Temporal-Denoising/releases/tag/v1.0.0) and put them in `artifacts/release/`. Run this from the checkout in PowerShell.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -46,4 +48,4 @@ The [release manifest](benchmarks/release_assets.json) lists the ZIP sizes and S
 
 ## License
 
-The project license is pending the owner's decision. The release assets contain project files and results. Third-party tools are installed separately. [Dependency licenses and references](FINAL_REPORT.md#references-and-software)
+Original project software is licensed under [MIT](LICENSE). The [licensing notice](NOTICE.md) explains the scope of the license, the research artifacts, and the separately installed dependencies.
