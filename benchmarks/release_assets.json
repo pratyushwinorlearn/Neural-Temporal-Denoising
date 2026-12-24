@@ -2,8 +2,8 @@
   "packages": [
     {
       "name": "ntd-showcase.zip",
-      "sha256": "e1a497edcaf28cbd975112cd3d5c3adae16fd7adaf214ed3020feba3148847ac",
-      "bytes": 13088912
+      "sha256": "dfb93c7bf2f261f33f3c0823631df813510d8baab839945adb3033caaa346ec3",
+      "bytes": 13088936
     },
     {
       "name": "ntd-checkpoints.zip",

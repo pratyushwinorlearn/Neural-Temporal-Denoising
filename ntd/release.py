@@ -75,14 +75,14 @@ def main():
     selected = lock['selected_temporal']
     rows = {r['method']: r for r in test['aggregate'] if r['spp'] == 2}
     summary = ['# Neural Temporal Denoising', '',
-               'Open clips/ntd_showcase.mp4 for a 12-second silent comparison on four held-out clips.', '',
-               'These are measured means over the ten held-out sequences at 2 spp against independent 256 spp references.', '',
-               '| Method | PSNR (dB) | SSIM | Warped temporal MAE | Total ms |',
+               '[Watch the 12-second silent comparison](clips/ntd_showcase.mp4) of four held-out clips.', '',
+               'Scores are averages over ten test sequences at 2 spp, using independent 256 spp renders as references.', '',
+               '| Method | PSNR (dB) | SSIM | Warped temporal MAE | Render + reconstruction (ms) |',
                '| --- | ---: | ---: | ---: | ---: |']
     for name in ('raw', 'oidn', 'spatial', selected):
         r = rows[name]
         summary.append(f"| {name} | {r['psnr_db']:.2f} | {r['ssim']:.3f} | {r['warped_temporal_mae']:.4f} | {r['total_ms']:.1f} |")
-    summary += ['', 'See test_summary.json for every sample budget, method, and test sequence.', '']
+    summary += ['', '[Full results by sample budget, method, and sequence](test_summary.json).', '']
     showcase += [('\n'.join(summary).encode('utf-8'), 'README.md'),
                  (BENCHMARKS / 'test_summary.json', 'test_summary.json')]
     weights = [(BENCHMARKS / 'locked_selection.json', 'benchmarks/locked_selection.json'),

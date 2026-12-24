@@ -1,20 +1,20 @@
 # Neural Temporal Denoising
 
-Can a motion-aware neural denoiser stabilize low-sample path-traced animation? This project renders a 960-frame, family-disjoint Cycles dataset and benchmarks 2.50M-parameter framewise, recurrent, and gated U-Nets against raw RGB, OIDN, and fixed temporal blending.
+We tested whether a small U-Net can use earlier frames to reduce flicker in low-sample Cycles renders. The dataset has 960 frames, with whole scene families assigned to train, validation, or test. We compared 2.50M-parameter framewise, recurrent, and gated U-Nets with raw RGB, OIDN, and fixed temporal blending.
 
-At 2 spp the gated U-Net cut warped temporal error by 54.0% and 57.1% against the framewise control across two seeds. The primary gated pipeline ran in 41.7 ms/frame including rendering. Fixed OIDN blending scored 33.50 dB PSNR versus 28.05 dB for the gated model and remains the spatial-quality baseline.
+At 2 spp, the gate cut warped temporal error by 54.0% in the main run and 57.1% in a repeat with a different seed, both against the framewise U-Net. Rendering and reconstruction took 41.7 ms per frame in the main gated run. Fixed OIDN blending led on spatial quality with 33.50 dB PSNR. The gated model scored 28.05 dB.
 
-![Held-out animation crops from the measured benchmark](docs/figures/heldout_crops.png)
+![Crops from the held-out test clips](docs/figures/heldout_crops.png)
 
 [Final report](FINAL_REPORT.md) · [Held-out metrics](benchmarks/test_summary.json) · [Dataset manifest](configs/dataset_manifest.json) · [Checkpoint and demo archives](benchmarks/release_assets.json)
 
 ## Open the local demo
 
-Double-click [Launch Demo.cmd](<Launch Demo.cmd>). It opens the loopback-only viewer with frame-locked comparison, stepping, zoom, reference error, learned gate, and disocclusion. In a fresh checkout, unpack `ntd-demo-assets.zip` into the repository root or regenerate the assets below. The [12-second silent showcase](docs/media/ntd_showcase.mp4) uses actual held-out predictions.
+Double-click [Launch Demo.cmd](<Launch Demo.cmd>) to open the viewer on localhost. Pause on any frame, zoom in, or drag the divider to compare two methods on that frame. You can also show error against the reference, the learned history weight, or newly visible pixels. On a fresh checkout, unpack `ntd-demo-assets.zip` in the repository root or build the demo assets with the commands below. The [12-second silent video](docs/media/ntd_showcase.mp4) shows four held-out clips.
 
 ## Reproduce on Windows
 
-Use Blender 5.1.1, CPython 3.13, an RTX 4060 CUDA device, and FFmpeg/FFprobe on PATH. The Blender install must include its bundled OIDN DLL. Run from the repository root in PowerShell.
+You'll need Blender 5.1.1 with its bundled OIDN DLL, CPython 3.13, and an RTX 4060 with CUDA. Put FFmpeg and FFprobe on PATH, then open PowerShell in the repository root.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -37,12 +37,10 @@ $run = 'artifacts/reproduction'
 & '.\Launch Demo.cmd'
 ```
 
-Supply `-Blender 'D:\path\blender.exe'` to use an installation outside the default location. Rendering and training resume from verified artifacts. Validation freezes selection before the test command. For replay against the committed benchmark, run `python -m ntd.replay` in the original workspace with its verified corpus and saved checkpoints.
+If Blender is installed elsewhere, pass `-Blender 'D:\path\blender.exe'` to the render script. Render and training jobs resume from verified files. Run validation before the test command so it can lock the model selection. To replay the committed benchmark, run `python -m ntd.replay` in the original workspace with the verified dataset and saved checkpoints.
 
-Generated numeric data, optimizer state, web atlases, and release ZIPs are Git-ignored. The local release folder contains checksummed showcase, inference-checkpoint, and demo-asset ZIPs. The [dataset audit](benchmarks/dataset_audit.json) lists every frame archive hash. Independent renders on another driver or machine may differ at floating-point precision.
+Git ignores the generated data, optimizer state, web atlases, and release ZIPs. The local release folder has separate ZIPs for the clips, inference checkpoints, and demo assets, with a checksum for each. Renders made on another machine or driver may differ at floating-point precision. Check the frame archives against the hashes in the [dataset audit](benchmarks/dataset_audit.json).
 
-To replay after cache cleanup, rebuild just the displayed sequence with `python -m ntd.packing --sequence outdoor_arcade_02` and run `python -m ntd.replay`. Full retraining needs the complete mmap pack and can rebuild it with `python -m ntd.packing`. Demo playback uses its exported atlases directly.
+If you've cleared the cache, run `python -m ntd.packing --sequence outdoor_arcade_02` to rebuild the one clip used for replay, then run `python -m ntd.replay`. To retrain, rebuild the full memory-mapped cache with `python -m ntd.packing`. The demo plays from its exported atlases.
 
-A cold reconstruction of one reference-convergence frame is available through `./scripts/Render-Dataset.ps1 -Sequence studio_01 -Convergence -Output artifacts/dataset-replay -Pilot artifacts/no-pilot`.
-
-The [final report](FINAL_REPORT.md) includes research references, dataset provenance, methods, measured outcomes, and limitations.
+To rerender one reference frame from scratch, run `./scripts/Render-Dataset.ps1 -Sequence studio_01 -Convergence -Output artifacts/dataset-replay -Pilot artifacts/no-pilot`.
