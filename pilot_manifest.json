@@ -1,0 +1,13 @@
+{
+  "dataset": "flat-ntd-pilot-v1",
+  "resolution": [256, 256],
+  "fps": 24,
+  "frames": [1, 24],
+  "samples": [1, 2, 4, 128],
+  "convergence_samples": 256,
+  "sequences": [
+    {"id": "studio_01", "family": "studio", "split": "train", "condition": "moving-geometry-and-camera", "profile": [1, 8, 16, 24], "convergence": [8], "preview": 12, "crop_xy": [72, 100]},
+    {"id": "interior_01", "family": "interior", "split": "validation", "condition": "stationary-control", "profile": [1, 12, 24], "convergence": [12], "preview": 12, "crop_xy": [100, 78]},
+    {"id": "mechanism_01", "family": "mechanism", "split": "test", "condition": "moving-geometry-and-lighting", "profile": [1, 12, 24], "convergence": [12], "preview": 12, "crop_xy": [86, 82]}
+  ]
+}

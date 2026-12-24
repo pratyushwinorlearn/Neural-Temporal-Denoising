@@ -1,0 +1,16 @@
+{
+  "status": "frozen allocation plan, only the pilot builders exist",
+  "resolution": [256, 256],
+  "frames_per_sequence": 24,
+  "families": [
+    {"id": "studio", "split": "train", "sequences": ["studio_01", "studio_02", "studio_03", "studio_04", "studio_05"]},
+    {"id": "greenhouse", "split": "train", "sequences": ["greenhouse_01", "greenhouse_02", "greenhouse_03", "greenhouse_04", "greenhouse_05"]},
+    {"id": "industrial_aisle", "split": "train", "sequences": ["industrial_aisle_01", "industrial_aisle_02", "industrial_aisle_03", "industrial_aisle_04", "industrial_aisle_05"]},
+    {"id": "kinetic_mobiles", "split": "train", "sequences": ["kinetic_mobiles_01", "kinetic_mobiles_02", "kinetic_mobiles_03", "kinetic_mobiles_04", "kinetic_mobiles_05"]},
+    {"id": "outdoor_arcade", "split": "train", "sequences": ["outdoor_arcade_01", "outdoor_arcade_02", "outdoor_arcade_03", "outdoor_arcade_04", "outdoor_arcade_05"]},
+    {"id": "interior", "split": "validation", "sequences": ["interior_01", "interior_02", "interior_03", "interior_04", "interior_05"]},
+    {"id": "mechanism", "split": "test", "sequences": ["mechanism_01", "mechanism_02", "mechanism_03", "mechanism_04", "mechanism_05"]},
+    {"id": "night_courtyard", "split": "test", "sequences": ["night_courtyard_01", "night_courtyard_02", "night_courtyard_03", "night_courtyard_04", "night_courtyard_05"]}
+  ],
+  "evaluation_note": "Pilot interior and mechanism results have already been inspected. Exclude those two pilot clips from future confirmatory summaries and report results on the previously unseen night_courtyard family separately."
+}

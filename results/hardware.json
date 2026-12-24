@@ -1,0 +1,80 @@
+{
+  "ram_gib": 15.29,
+  "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     ",
+  "build": "26300",
+  "os": "Microsoft Windows 11 Home Single Language",
+  "gpu_name_driver_vram_mib": [
+    "NVIDIA GeForce RTX 4060 Laptop GPU, 610.91, 8188"
+  ],
+  "nvidia_smi_header": "| NVIDIA-SMI 610.91                 KMD Version: 610.91        CUDA UMD Version: 13.3     |",
+  "host_python": "3.13.5",
+  "numpy": "2.2.6",
+  "pillow": "11.3.0",
+  "scikit_image": "0.25.2",
+  "scipy": "1.18.1",
+  "ffmpeg": "ffmpeg version 8.0.1-full_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+  "pytorch": {
+    "torch": "2.8.0+cu128",
+    "compiled_cuda": "12.8",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "loader_batch_shape": [
+      1,
+      2,
+      256,
+      256,
+      3
+    ],
+    "cuda_tensor": [
+      0,
+      1,
+      4
+    ]
+  },
+  "render_settings": {
+    "blender": "5.1.1",
+    "build_hash": "b70da489d7f4",
+    "blender_python": "3.13.9",
+    "blender_numpy": "2.3.4",
+    "openexr": "3.4.2",
+    "backend": "CUDA",
+    "oidn": "2.4.1",
+    "oidn_device": "CPU",
+    "oidn_threads": 4,
+    "resolution": [
+      256,
+      256
+    ],
+    "fps": 24,
+    "cycles_threads": 6,
+    "cycles_denoising": false,
+    "adaptive_sampling": false,
+    "animated_seed": false,
+    "max_bounces": 6,
+    "diffuse_bounces": 4,
+    "glossy_bounces": 4,
+    "sample_clamp_direct": 0,
+    "sample_clamp_indirect": 0,
+    "motion_blur": false,
+    "depth_of_field": false,
+    "exposure_stops": 0,
+    "linear_space": "Linear Rec.709",
+    "devices": [
+      {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "type": "CUDA",
+        "enabled": true
+      },
+      {
+        "name": "AMD Ryzen 7 7840HS",
+        "type": "CPU",
+        "enabled": false
+      },
+      {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "type": "OPTIX",
+        "enabled": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "profile_frames": [
+    {
+      "sequence": "studio_01",
+      "frame": 1,
+      "seconds": 1.4038235999978497,
+      "bytes": 5347566,
+      "has_256_spp": false
+    },
+    {
+      "sequence": "studio_01",
+      "frame": 8,
+      "seconds": 1.881153300000733,
+      "bytes": 6638332,
+      "has_256_spp": true
+    },
+    {
+      "sequence": "studio_01",
+      "frame": 16,
+      "seconds": 1.4976091000025917,
+      "bytes": 6090643,
+      "has_256_spp": false
+    },
+    {
+      "sequence": "studio_01",
+      "frame": 24,
+      "seconds": 1.5877055999990262,
+      "bytes": 6002013,
+      "has_256_spp": false
+    },
+    {
+      "sequence": "interior_01",
+      "frame": 1,
+      "seconds": 1.2993029000026581,
+      "bytes": 5099432,
+      "has_256_spp": false
+    },
+    {
+      "sequence": "interior_01",
+      "frame": 12,
+      "seconds": 2.0655391000000236,
+      "bytes": 5978282,
+      "has_256_spp": true
+    },
+    {
+      "sequence": "interior_01",
+      "frame": 24,
+      "seconds": 1.616038899999694,
+      "bytes": 5279757,
+      "has_256_spp": false
+    },
+    {
+      "sequence": "mechanism_01",
+      "frame": 1,
+      "seconds": 1.249129499999981,
+      "bytes": 4331479,
+      "has_256_spp": false
+    },
+    {
+      "sequence": "mechanism_01",
+      "frame": 12,
+      "seconds": 1.9022128000033263,
+      "bytes": 4999026,
+      "has_256_spp": true
+    },
+    {
+      "sequence": "mechanism_01",
+      "frame": 24,
+      "seconds": 1.5231009000017366,
+      "bytes": 4449396,
+      "has_256_spp": false
+    }
+  ],
+  "count": 10,
+  "profile_standard_mean_seconds": 1.453815785714791,
+  "profile_standard_mean_bytes": 5228612.285714285,
+  "profile_all_mean_seconds": 1.602561570000762,
+  "profile_all_mean_bytes": 5421592.6,
+  "planned_frame_count": 960,
+  "standard_seconds_estimate": 1395.6631542861994,
+  "standard_bytes_estimate": 5019467794.285714,
+  "conservative_seconds_estimate_using_slowest_profile_frame": 1982.9175360000227,
+  "conservative_bytes_estimate_using_largest_profile_frame": 6372798720,
+  "pilot_convergence_count": 3,
+  "scope": "Frame bundles and sidecars at 256 square. Excludes previews, environment, and initialization. Bounds apply only to the ten measured frames; unseen scene families can cost more."
+}

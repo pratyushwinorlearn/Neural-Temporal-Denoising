@@ -1,0 +1,49 @@
+{
+  "devices": [
+    {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "type": "CUDA",
+      "enabled": true
+    },
+    {
+      "name": "AMD Ryzen 7 7840HS",
+      "type": "CPU",
+      "enabled": false
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "type": "OPTIX",
+      "enabled": false
+    }
+  ],
+  "render_seconds": 0.19716999999945983,
+  "current_frame": 2,
+  "pixels_per_unit": 16,
+  "expected_backward_xy_down": [
+    -8,
+    4
+  ],
+  "measured_backward_xy_down": [
+    -8.0,
+    4.0
+  ],
+  "expected_cycles_xyzw": [
+    -8,
+    -4,
+    -4,
+    8
+  ],
+  "measured_cycles_xyzw": [
+    -8.0,
+    -4.0,
+    -4.0,
+    8.0
+  ],
+  "same_seed_rgb_max_abs": 1.1920928955078125e-07,
+  "uncovered_background_xy": [
+    20,
+    37
+  ],
+  "uncovered_background_history_visible": false,
+  "background_native_depth_sentinel": 10000000000.0
+}
