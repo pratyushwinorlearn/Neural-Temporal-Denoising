@@ -3,3 +3,7 @@ __pycache__/
 pilot/
 artifacts/
 demo/assets/
+*.pt
+*.pth
+*.npz
+*.npy

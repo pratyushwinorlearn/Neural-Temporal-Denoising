@@ -1,0 +1,56 @@
+{
+  "packages": [
+    {
+      "name": "ntd-showcase.zip",
+      "sha256": "e1a497edcaf28cbd975112cd3d5c3adae16fd7adaf214ed3020feba3148847ac",
+      "bytes": 13088912
+    },
+    {
+      "name": "ntd-checkpoints.zip",
+      "sha256": "9ca0fea15e1ae47ac9beda484ca5eee2d66e00c44a975d3247bb7e87b5ced08a",
+      "bytes": 55385729
+    },
+    {
+      "name": "ntd-demo-assets.zip",
+      "sha256": "95f4bb326201039da1b0ec51386f8f409b2f5a9cb1b585d79be8c8972cf84f31",
+      "bytes": 47135851
+    }
+  ],
+  "silent_clips": [
+    {
+      "file": "outdoor_arcade_02.mp4",
+      "codec_type": "video",
+      "r_frame_rate": "24/1",
+      "nb_frames": "24",
+      "sha256": "04930faee846f7973ae4913436b0f0b1aac5da11b1ac28a80b6efdd30066855a"
+    },
+    {
+      "file": "outdoor_arcade_05.mp4",
+      "codec_type": "video",
+      "r_frame_rate": "24/1",
+      "nb_frames": "24",
+      "sha256": "695be11b44f90f7c40a49905448c7f34d04f728780ae77a16f7949f71f1c0df9"
+    },
+    {
+      "file": "night_courtyard_02.mp4",
+      "codec_type": "video",
+      "r_frame_rate": "24/1",
+      "nb_frames": "24",
+      "sha256": "2a55692bdeeaac98481eb33b898ca2bbe3628ef1426a7c879ba28ed78cb30f36"
+    },
+    {
+      "file": "night_courtyard_05.mp4",
+      "codec_type": "video",
+      "r_frame_rate": "24/1",
+      "nb_frames": "24",
+      "sha256": "a21f3666896e7774a755afc4996c02188949398df7e6cb54d8405ef129c79693"
+    },
+    {
+      "file": "ntd_showcase.mp4",
+      "codec_type": "video",
+      "r_frame_rate": "24/1",
+      "nb_frames": "288",
+      "sha256": "3eb69ed2a57a90b8ed95221e038eafad15db8eaad049789aa613b153fd33f00f"
+    }
+  ]
+}

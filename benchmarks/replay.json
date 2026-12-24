@@ -1,0 +1,12 @@
+{
+  "sequence": "outdoor_arcade_02",
+  "spp": 2,
+  "model": "gated",
+  "frames": 24,
+  "repeat_max_abs_display_rgb": 0.0,
+  "max_abs_psnr_difference_db": 0.0007947138733612746,
+  "mean_replay_inference_ms": 2.5566083328764457,
+  "peak_incremental_mib": 70.53125,
+  "max_gate": 0.9532750844955444,
+  "passed": true
+}

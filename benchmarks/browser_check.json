@@ -1,0 +1,17 @@
+{
+  "launcher": "Launch Demo.cmd",
+  "launched_browser_window": "Google Chrome",
+  "server_bound_to_loopback": true,
+  "browser_checks": {
+    "playback_advanced": "07 / 24",
+    "paused_and_stepped_to": "12 / 24",
+    "comparison": ["OIDN", "Gated U-Net"],
+    "dragged_split": "68%",
+    "zoom": "1.25×",
+    "alternate_clip": "night_courtyard_05",
+    "alternate_spp": 4,
+    "views": ["Reconstruction", "Absolute error", "Effective history gate", "Disocclusion"],
+    "console_errors_observed": []
+  },
+  "screenshots": ["docs/figures/demo_comparison.jpg", "docs/figures/demo_gate.jpg"]
+}

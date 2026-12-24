@@ -53,7 +53,14 @@ def audit(root, out):
             integrity = seq['audit'][i]
             stability.append((integrity['minimum_object_agreement'], integrity['maximum_depth_p95']))
             for key in ('disoccluded', 'usable', 'invalid'):
-                masks[key] += integrity[key]
+                if key == 'disoccluded':
+                    masks['geometric_rejection_in_view'] += integrity[key]
+                    if spec['condition'] in ('lighting', 'stationary'):
+                        masks['static_geometric_rejection'] += integrity[key]
+                    else:
+                        masks['disoccluded'] += integrity[key]
+                else:
+                    masks[key] += integrity[key]
             inventory.append({'sequence': spec['id'], 'frame': frame, 'sha256': m['sha256']})
             if '512' in m['renders'] or frame in (4, 12, 20):
                 arrays, _ = frame_arrays(root, spec, frame, verify=True)
@@ -70,7 +77,7 @@ def audit(root, out):
                     motion.append(coherent_motion(arrays))
     measured = np.concatenate(motion)
     percentiles = np.quantile(measured, [.50, .95, .99]).tolist()
-    if percentiles[1] > .15 or not all(masks.values()):
+    if percentiles[1] > .15 or not all(masks[key] for key in ('disoccluded', 'usable', 'invalid')):
         raise ValueError(f'Motion or visibility checks failed: {percentiles}, {masks}')
     result = {
         'manifest_sha256': MANIFEST_SHA, 'frames': len(inventory), 'reused_pilot_frames': len(reuse),

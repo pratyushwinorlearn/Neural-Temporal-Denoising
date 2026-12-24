@@ -85,7 +85,8 @@ def export(benchmarks, assets, video):
         with np.load(SHOWCASE / f'{seq}.npz', allow_pickle=False) as arrays:
             reference = arrays['reference']
             atlas(reference, folder / 'reference.webp')
-            discontinuity = colorize(arrays['disocclusion'].astype(np.float32), (.04, .06, .09), (.99, .45, .29))
+            discontinuity = reference * .24
+            discontinuity[arrays['disocclusion']] = (.99, .45, .29)
             atlas(discontinuity, folder / 'disocclusion.webp', lossless=True)
             for budget in SPP:
                 for method in methods[:-1]:

@@ -65,11 +65,11 @@ def main():
     RELEASE.mkdir(parents=True, exist_ok=True)
     clips = verify_clips()
     figures = ROOT / 'docs/figures'
-    screenshots = list(figures.glob('demo_*.png'))
+    screenshots = list(figures.glob('demo_*.jpg'))
     if not screenshots:
         raise FileNotFoundError('Capture and save the browser screenshots before release packaging')
     showcase = [(VIDEO / item['file'], f"clips/{item['file']}") for item in clips]
-    showcase += [(p, f'figures/{p.name}') for p in figures.glob('*.png')]
+    showcase += [(p, f'figures/{p.name}') for p in [*figures.glob('*.png'), *screenshots]]
     lock = json.loads((BENCHMARKS / 'locked_selection.json').read_text(encoding='utf-8'))
     test = json.loads((BENCHMARKS / 'test_summary.json').read_text(encoding='utf-8'))
     selected = lock['selected_temporal']

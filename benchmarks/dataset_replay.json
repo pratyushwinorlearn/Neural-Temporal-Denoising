@@ -1,0 +1,24 @@
+{
+  "sequence": "studio_01",
+  "frame": 8,
+  "fresh_render_without_pilot": true,
+  "max_absolute_differences": {
+    "depth": 0.0,
+    "normal": 0.0,
+    "albedo": 0.0,
+    "backward_flow": 0.0,
+    "previous_depth": 0.0,
+    "rgb_1": 0.0,
+    "oidn_1": 0.0,
+    "rgb_2": 0.0,
+    "oidn_2": 0.0,
+    "rgb_4": 1.9073486328125e-06,
+    "oidn_4": 3.147125244140625e-05,
+    "cycles_vector_4": 4.76837158203125e-07,
+    "rgb_128": 1.9073486328125e-06,
+    "rgb_256": 2.384185791015625e-06,
+    "rgb_512": 3.337860107421875e-06
+  },
+  "verified_full_resume_sequences": 40,
+  "verified_full_resume_frames": 960
+}

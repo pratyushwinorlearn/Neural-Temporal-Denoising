@@ -96,12 +96,14 @@ def records(spec, budget, method, prediction, ref, previous_grids, disocclusion,
     rows = []
     for i, (pred, truth) in enumerate(zip(prediction, ref)):
         residual = pred - truth
-        temporal = warped = disoccluded = psnr512 = ssim512 = retention = None
+        temporal = warped = rejected = disoccluded = psnr512 = ssim512 = retention = None
         if i:
             temporal = mae(residual - (prediction[i - 1] - ref[i - 1]))
             grid, safe = previous_grids[i - 1]
             warped = mae(residual - warp_numpy(prediction[i - 1] - ref[i - 1], grid), safe)
-            disoccluded = mae(residual, disocclusion[i])
+            rejected = mae(residual, disocclusion[i])
+            if spec['condition'] not in ('lighting', 'stationary'):
+                disoccluded = rejected
             if gate is not None:
                 retention = mae(gate[i], safe)
                 if gate[i][~safe].any():
@@ -113,7 +115,8 @@ def records(spec, budget, method, prediction, ref, previous_grids, disocclusion,
             'sequence': spec['id'], 'family': spec['family'], 'condition': spec['condition'],
             'split': spec['split'], 'frame': i + 1, 'spp': budget, 'method': method,
             **spatial(pred, truth), 'temporal_mae': temporal, 'warped_temporal_mae': warped,
-            'disocclusion_mae': disoccluded, 'psnr_512_db': psnr512, 'ssim_512': ssim512,
+            'disocclusion_mae': disoccluded, 'geometric_rejection_mae': rejected,
+            'psnr_512_db': psnr512, 'ssim_512': ssim512,
             'gate_mean_on_valid_history': retention,
             'render_ms': render_timing[i] * 1000, 'inference_ms': inference_timing[i] * 1000,
             'oidn_ms': oidn_timing[i] * 1000,
@@ -169,7 +172,7 @@ def suite(dataset, models, split, blends, locked=None, classics=True):
     return rows
 
 
-SCORES = ('psnr_db', 'ssim', 'temporal_mae', 'warped_temporal_mae', 'disocclusion_mae',
+SCORES = ('psnr_db', 'ssim', 'temporal_mae', 'warped_temporal_mae', 'disocclusion_mae', 'geometric_rejection_mae',
           'psnr_512_db', 'ssim_512', 'render_ms', 'inference_ms', 'oidn_ms', 'total_ms',
           'reference_render_ms', 'inference_peak_incremental_mib', 'gate_mean_on_valid_history')
 

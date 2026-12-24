@@ -1,0 +1,425 @@
+{
+  "scope": "Within-family sequence resampling, fixed two families. No seed or new-family uncertainty.",
+  "pairs": [
+    {
+      "spp": 1,
+      "baseline": "spatial",
+      "metric": "psnr_db",
+      "selected_minus_baseline": 1.1208902187085783,
+      "conditional_sequence_resample_interval": [
+        0.9323384570702854,
+        1.3048880858408043
+      ],
+      "family_means": {
+        "outdoor_arcade": 1.2627146596003556,
+        "night_courtyard": 0.9790657778168012
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "spatial",
+      "metric": "ssim",
+      "selected_minus_baseline": 0.066401178141435,
+      "conditional_sequence_resample_interval": [
+        0.06248652389273049,
+        0.0703852297179401
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.05193767696619036,
+        "night_courtyard": 0.08086467931667962
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "spatial",
+      "metric": "temporal_mae",
+      "selected_minus_baseline": -0.013174399832515945,
+      "conditional_sequence_resample_interval": [
+        -0.013988892278607628,
+        -0.012326928486044962
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.00969194876595009,
+        "night_courtyard": -0.0166568508990818
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "spatial",
+      "metric": "warped_temporal_mae",
+      "selected_minus_baseline": -0.016618892135535003,
+      "conditional_sequence_resample_interval": [
+        -0.01698091465737518,
+        -0.016276861388985323
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.01361726604342356,
+        "night_courtyard": -0.019620518227646447
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "spatial",
+      "metric": "disocclusion_mae",
+      "selected_minus_baseline": 0.0016774156673843622,
+      "conditional_sequence_resample_interval": [
+        0.0009199454164165779,
+        0.0025243989214576456
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.0002780022633653058,
+        "night_courtyard": 0.003076829071403419
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "oidn",
+      "metric": "psnr_db",
+      "selected_minus_baseline": -3.6471772315974436,
+      "conditional_sequence_resample_interval": [
+        -3.8918520478624714,
+        -3.3909073625075146
+      ],
+      "family_means": {
+        "outdoor_arcade": -2.3191059523504114,
+        "night_courtyard": -4.975248510844475
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "oidn",
+      "metric": "ssim",
+      "selected_minus_baseline": -0.06901322851578394,
+      "conditional_sequence_resample_interval": [
+        -0.0733343288116157,
+        -0.06444015591715772
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.0465681513150533,
+        "night_courtyard": -0.09145830571651459
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "oidn",
+      "metric": "temporal_mae",
+      "selected_minus_baseline": -0.004680791214721194,
+      "conditional_sequence_resample_interval": [
+        -0.0057049567439073695,
+        -0.0036633169736276275
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.004096296767423177,
+        "night_courtyard": -0.005265285662019212
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "oidn",
+      "metric": "warped_temporal_mae",
+      "selected_minus_baseline": -0.006807289495956792,
+      "conditional_sequence_resample_interval": [
+        -0.007315034543534671,
+        -0.006289812318153142
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.006152814855312604,
+        "night_courtyard": -0.007461764136600981
+      }
+    },
+    {
+      "spp": 1,
+      "baseline": "oidn",
+      "metric": "disocclusion_mae",
+      "selected_minus_baseline": 0.015531045680881086,
+      "conditional_sequence_resample_interval": [
+        0.008012871582549617,
+        0.01993959990907651
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.011081626192967998,
+        "night_courtyard": 0.019980465168794176
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "spatial",
+      "metric": "psnr_db",
+      "selected_minus_baseline": 0.6323585322935432,
+      "conditional_sequence_resample_interval": [
+        0.4268013019792267,
+        0.8333053508538527
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.7853704056244908,
+        "night_courtyard": 0.47934665896259576
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "spatial",
+      "metric": "ssim",
+      "selected_minus_baseline": 0.03987101142605147,
+      "conditional_sequence_resample_interval": [
+        0.03683108358954391,
+        0.042568296386549874
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.03169022053480153,
+        "night_courtyard": 0.04805180231730142
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "spatial",
+      "metric": "temporal_mae",
+      "selected_minus_baseline": -0.007700498401641527,
+      "conditional_sequence_resample_interval": [
+        -0.008302964410907993,
+        -0.007074515258205655
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.005630052169934627,
+        "night_courtyard": -0.009770944633348428
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "spatial",
+      "metric": "warped_temporal_mae",
+      "selected_minus_baseline": -0.009851682772045315,
+      "conditional_sequence_resample_interval": [
+        -0.010166328688161799,
+        -0.0094750972966907
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.00805460372753735,
+        "night_courtyard": -0.011648761816553282
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "spatial",
+      "metric": "disocclusion_mae",
+      "selected_minus_baseline": 0.0009234378583143551,
+      "conditional_sequence_resample_interval": [
+        0.0007031900071009489,
+        0.0011436857095277614
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.0006293263672445584,
+        "night_courtyard": 0.0024762020838732684
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "oidn",
+      "metric": "psnr_db",
+      "selected_minus_baseline": -4.629912973311649,
+      "conditional_sequence_resample_interval": [
+        -4.904376819833585,
+        -4.332702025117919
+      ],
+      "family_means": {
+        "outdoor_arcade": -3.7777528010671224,
+        "night_courtyard": -5.482073145556175
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "oidn",
+      "metric": "ssim",
+      "selected_minus_baseline": -0.06282983918984733,
+      "conditional_sequence_resample_interval": [
+        -0.06592142016937337,
+        -0.05969836780180537
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.044710545738538124,
+        "night_courtyard": -0.08094913264115652
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "oidn",
+      "metric": "temporal_mae",
+      "selected_minus_baseline": -0.004181787934935305,
+      "conditional_sequence_resample_interval": [
+        -0.005192445975007351,
+        -0.0031896197059899426
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.0039739538491913775,
+        "night_courtyard": -0.004389622020679232
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "oidn",
+      "metric": "warped_temporal_mae",
+      "selected_minus_baseline": -0.005803561737085054,
+      "conditional_sequence_resample_interval": [
+        -0.006476497110574758,
+        -0.005177269731021538
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.005548605516343086,
+        "night_courtyard": -0.006058517957827024
+      }
+    },
+    {
+      "spp": 2,
+      "baseline": "oidn",
+      "metric": "disocclusion_mae",
+      "selected_minus_baseline": 0.017541003933427595,
+      "conditional_sequence_resample_interval": [
+        0.013977384563410853,
+        0.020289711833956867
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.015364446386605286,
+        "night_courtyard": 0.019717561480249904
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "spatial",
+      "metric": "psnr_db",
+      "selected_minus_baseline": 0.20627100030755408,
+      "conditional_sequence_resample_interval": [
+        -0.021848533615295637,
+        0.4316639683215584
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.3438332882798534,
+        "night_courtyard": 0.06870871233525477
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "spatial",
+      "metric": "ssim",
+      "selected_minus_baseline": 0.022842292735974,
+      "conditional_sequence_resample_interval": [
+        0.02070538798967998,
+        0.024681350694348438
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.019312896331151342,
+        "night_courtyard": 0.026371689140796663
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "spatial",
+      "metric": "temporal_mae",
+      "selected_minus_baseline": -0.004287913364601081,
+      "conditional_sequence_resample_interval": [
+        -0.004719267483563909,
+        -0.0038451646568829906
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.0031471703893809415,
+        "night_courtyard": -0.005428656339821222
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "spatial",
+      "metric": "warped_temporal_mae",
+      "selected_minus_baseline": -0.0056074818563988296,
+      "conditional_sequence_resample_interval": [
+        -0.005898234398627813,
+        -0.0052802113099564415
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.004589935462533105,
+        "night_courtyard": -0.0066250282502645546
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "spatial",
+      "metric": "disocclusion_mae",
+      "selected_minus_baseline": 0.0006671050206345832,
+      "conditional_sequence_resample_interval": [
+        0.00011198950837390763,
+        0.0012975599752972598
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.0017582500206346958,
+        "night_courtyard": 0.0030924600619038622
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "oidn",
+      "metric": "psnr_db",
+      "selected_minus_baseline": -6.391226615143088,
+      "conditional_sequence_resample_interval": [
+        -6.704108215699435,
+        -6.101638164130447
+      ],
+      "family_means": {
+        "outdoor_arcade": -6.042861824729575,
+        "night_courtyard": -6.739591405556603
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "oidn",
+      "metric": "ssim",
+      "selected_minus_baseline": -0.06642017985383668,
+      "conditional_sequence_resample_interval": [
+        -0.06860389929885666,
+        -0.06424536045640704
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.04890753378470738,
+        "night_courtyard": -0.08393282592296598
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "oidn",
+      "metric": "temporal_mae",
+      "selected_minus_baseline": -0.0029987019012305315,
+      "conditional_sequence_resample_interval": [
+        -0.003967917459075602,
+        -0.002078574372723503
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.002826299245241242,
+        "night_courtyard": -0.0031711045572198216
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "oidn",
+      "metric": "warped_temporal_mae",
+      "selected_minus_baseline": -0.004301319981367863,
+      "conditional_sequence_resample_interval": [
+        -0.004962239713886337,
+        -0.003665930431648893
+      ],
+      "family_means": {
+        "outdoor_arcade": -0.004043011612353538,
+        "night_courtyard": -0.004559628350382189
+      }
+    },
+    {
+      "spp": 4,
+      "baseline": "oidn",
+      "metric": "disocclusion_mae",
+      "selected_minus_baseline": 0.022570308667498203,
+      "conditional_sequence_resample_interval": [
+        0.020052855206270634,
+        0.02508776212872577
+      ],
+      "family_means": {
+        "outdoor_arcade": 0.02183826729522708,
+        "night_courtyard": 0.023302350039769326
+      }
+    }
+  ]
+}
