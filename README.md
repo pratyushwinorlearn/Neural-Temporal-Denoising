@@ -40,6 +40,8 @@ foreach ($asset in 'ntd-checkpoints.zip', 'ntd-replay-sample.zip') {
 
 The checkpoint ZIP includes the six selected inference weights and their validation records. The replay ZIP contains one 24-frame test clip and the locked dataset index. Replay compares that clip with the saved per-frame PSNR and writes its check to `artifacts/replay.json`. For the full render and benchmark commands, see the [reproduction section](FINAL_REPORT.md#reproducibility-and-phase-1-provenance).
 
+To repeat the training audit, verify and extract `ntd-training-state.zip` as well, then run `.\.venv\Scripts\python.exe -m ntd.release_audit`. It checks the saved AdamW counters and recomputes the headline metrics from CSV.
+
 The [release manifest](benchmarks/release_assets.json) lists the ZIP sizes and SHA-256 checksums. The full dataset is generated locally and its hashes are recorded in the [dataset audit](benchmarks/dataset_audit.json). Raw frames, weights, optimizer state, and release ZIPs stay outside Git.
 
 ## License

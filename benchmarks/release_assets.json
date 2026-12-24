@@ -21,6 +21,11 @@
       "bytes": 140228443
     },
     {
+      "name": "ntd-training-state.zip",
+      "sha256": "55295a2546e64a12d9fe2c0d491124d9628eb3880163840f8d6abd24b4d481ee",
+      "bytes": 167016709
+    },
+    {
       "name": "ntd-linkedin.zip",
       "sha256": "0d8092e8c74da0b9e673d0c5110d766737e31832461c4e8fb657f37975a8941f",
       "bytes": 4036796

@@ -161,6 +161,7 @@ def main():
                (ROOT / 'configs/experiment.json', 'configs/experiment.json'),
                (ROOT / 'configs/replication.json', 'configs/replication.json'),
                (ROOT / 'configs/dataset_manifest.json', 'configs/dataset_manifest.json')]
+    training_state = []
     for folder, arms in (('models', ARM_NAMES), ('models-replication', ('spatial', selected))):
         path = ARTIFACTS / folder / 'dataset_lock.json'
         weights.append((path, path.relative_to(ROOT).as_posix()))
@@ -168,11 +169,15 @@ def main():
             for name in ('best.pt', 'summary.json'):
                 path = ARTIFACTS / folder / arm / name
                 weights.append((path, path.relative_to(ROOT).as_posix()))
+            for name in ('latest.pt', 'curve.jsonl'):
+                path = ARTIFACTS / folder / arm / name
+                training_state.append((path, path.relative_to(ROOT).as_posix()))
     assets = [(path, path.relative_to(ROOT).as_posix()) for path in ASSETS.rglob('*') if path.is_file()]
     packages = [zip_files(RELEASE / 'ntd-showcase.zip', showcase),
                 zip_files(RELEASE / 'ntd-checkpoints.zip', weights),
                 zip_files(RELEASE / 'ntd-demo-assets.zip', assets),
                 zip_files(RELEASE / 'ntd-replay-sample.zip', replay_files(lock)),
+                zip_files(RELEASE / 'ntd-training-state.zip', training_state),
                 zip_files(RELEASE / 'ntd-linkedin.zip', linkedin_files(rows, selected, report))]
     (RELEASE / 'SHA256SUMS.txt').write_text(
         ''.join(f"{p['sha256']}  {p['name']}\n" for p in packages), encoding='utf-8')
@@ -191,6 +196,7 @@ def main():
         '## Files to attach',
         '',
         '- ntd-checkpoints.zip and ntd-replay-sample.zip for the frozen one-clip replay.',
+        '- ntd-training-state.zip for optional verification of the six final AdamW states and training logs.',
         '- ntd-demo-assets.zip for the local viewer.',
         '- ntd-showcase.zip for silent benchmark clips and figures.',
         '- ntd-linkedin.zip for the 12-second social video, cover, and draft caption.',
@@ -201,7 +207,7 @@ def main():
     (RELEASE / 'GITHUB_RELEASE_DRAFT.md').write_text('\n'.join(draft) + '\n', encoding='utf-8')
     for name in ('README.md', 'FINAL_REPORT.md'):
         verify_links(ROOT / name)
-    print('Verified release file links, silent clips, and five ZIPs')
+    print('Verified release file links, silent clips, and six ZIPs')
 
 
 if __name__ == '__main__':
