@@ -1,0 +1,28 @@
+{
+  "checked_commit": "224faf0b8d259fd2e005257fc299b5352de27f51",
+  "fresh_local_clone": true,
+  "fresh_environment": true,
+  "dependency_install": "requirements.txt and requirements-cuda.txt",
+  "pip_check": "passed",
+  "unit_tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "training_audit_from_release_assets": "matched original audit",
+  "replay": {
+    "sequence": "outdoor_arcade_02",
+    "spp": 2,
+    "model": "gated",
+    "frames": 24,
+    "repeat_max_abs_display_rgb": 0.0,
+    "max_abs_psnr_difference_db": 0.0009336421960703944,
+    "mean_replay_inference_ms": 2.66564166668104,
+    "peak_incremental_mib": 70.53125,
+    "max_gate": 0.9532750844955444,
+    "passed": true
+  },
+  "demo_http_and_atlas": "passed",
+  "source_and_release_assets_checksums": "passed",
+  "screenshots_verified": true,
+  "project_license": "owner decision pending"
+}
